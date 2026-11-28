@@ -19,7 +19,7 @@ export function articleContents() {
       const id = `section-${items.length + 1}`;
       node.properties.id = id;
       items.push({
-        type: "element", tagName: "li", properties: {}, children: [{
+        type: "element", tagName: "li", properties: { dataLevel: node.tagName === "h3" ? "3" : "2" }, children: [{
           type: "element", tagName: "a", properties: { href: `#${id}` },
           children: [{ type: "text", value: title }],
         }],
@@ -28,10 +28,13 @@ export function articleContents() {
     if (items.length === 0) return;
     tree.children.unshift({
       type: "element", tagName: "nav", properties: { ariaLabel: "目次", className: ["knowledge-toc"] },
-      children: [
-        { type: "element", tagName: "p", properties: {}, children: [{ type: "text", value: "目次" }] },
-        { type: "element", tagName: "ol", properties: {}, children: items },
-      ],
+      children: [{
+        type: "element", tagName: "details", properties: {},
+        children: [
+          { type: "element", tagName: "summary", properties: {}, children: [{ type: "text", value: "目次" }] },
+          { type: "element", tagName: "ol", properties: {}, children: items },
+        ],
+      }],
     });
   };
 }
