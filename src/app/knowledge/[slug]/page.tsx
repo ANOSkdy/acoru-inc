@@ -35,9 +35,18 @@ export default async function KnowledgeArticlePage({ params }: Props) {
   ].slice(0, 3);
 
   return (
-    <div className="pt-6 pb-20 md:pt-8">
+    <div className="pb-20">
       <div className="knowledge-progress" aria-hidden="true" />
-      <Container>
+      <div className="knowledge-bar" data-motion-hero="">
+        <Container>
+          <Link href="/knowledge" className="knowledge-wordmark">
+            <Image src="/brand/acoru-mark-white.png" alt="" width={36} height={32} priority />
+            <span lang="en">Acoru Knowledge</span>
+          </Link>
+          <p>業務システムの実務メディア</p>
+        </Container>
+      </div>
+      <Container className="pt-6 md:pt-8">
         <article className="knowledge-article">
           <nav className="knowledge-crumbs" aria-label="パンくず">
             <Link href="/">ホーム</Link><span aria-hidden="true">/</span><Link href="/knowledge">Acoru Knowledge</Link>

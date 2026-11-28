@@ -28,14 +28,20 @@ export default async function KnowledgePage({ searchParams }: {
   const rest = lead ? visible.slice(1) : visible;
 
   return (
-    <div className="pt-10 pb-20 md:pt-12">
+    <div className="pb-20">
+      <header className="knowledge-masthead" data-motion-hero="">
+        <Container>
+          <div className="knowledge-masthead-title">
+            <Image src="/brand/acoru-mark-white.png" alt="" width={135} height={120} priority />
+            <h1 lang="en">Acoru Knowledge</h1>
+          </div>
+          <div className="knowledge-masthead-lead">
+            <p>Acoruの実務で使う、業務システムの判断基準。</p>
+            <p>{description}</p>
+          </div>
+        </Container>
+      </header>
       <Container>
-        <header className="knowledge-intro">
-          <p className="knowledge-eyebrow" lang="en">Acoru Knowledge</p>
-          <h1>Acoruの実務で使う、業務システムの判断基準。</h1>
-          <p>{description}</p>
-        </header>
-
         {topics.length > 0 && (
           <nav aria-label="テーマで絞り込み" className="knowledge-topics">
             <Link href="/knowledge" aria-current={!theme ? "page" : undefined}>すべて</Link>
