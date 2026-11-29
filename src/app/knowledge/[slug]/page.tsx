@@ -66,7 +66,7 @@ export default async function KnowledgeArticlePage({ params }: Props) {
           {article.heroImageUrl && (
             <div className="knowledge-hero-image">
               <Image src={article.heroImageUrl} alt={article.heroImageAlt ?? ""} width={1440} height={810} priority
-                sizes="(min-width: 768px) 720px, 94vw" />
+                sizes="(min-width: 1280px) 816px, (min-width: 768px) 750px, 94vw" />
             </div>
           )}
           {article.summary && <p className="knowledge-summary">{article.summary}</p>}

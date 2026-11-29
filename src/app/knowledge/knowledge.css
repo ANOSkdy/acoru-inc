@@ -279,9 +279,9 @@ main:has(> .knowledge-shell) { display: grid; grid-template-columns: minmax(0, 1
   .knowledge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1100px) {
-  .knowledge-article { max-width: none; padding-right: 19rem; }
-  .knowledge-article > * { max-width: 45rem; }
-  .knowledge-body .knowledge-toc { position: absolute; inset: 0 -19rem 0 auto; width: 15rem; }
+  /* --rail: gap plus contents list; --reach: how far the rail extends past the shared container. */
+  .knowledge-article { --rail: 17rem; --reach: 0rem; max-width: none; margin-right: calc(-1 * var(--reach)); padding-right: var(--rail); }
+  .knowledge-body .knowledge-toc { position: absolute; inset: 0 calc(-1 * var(--rail)) 0 auto; width: 14rem; }
   .knowledge-body > .knowledge-toc + * { margin-block: 0; }
   .knowledge-toc details {
     position: sticky;
@@ -299,6 +299,13 @@ main:has(> .knowledge-shell) { display: grid; grid-template-columns: minmax(0, 1
   .knowledge-body .knowledge-toc a { padding: .4rem 0 .4rem 1rem; border-left: 2px solid transparent; font-size: .8125rem; }
   .knowledge-body .knowledge-toc li[data-level="3"] a { padding-left: 1.75rem; font-size: .8125rem; }
   .knowledge-body .knowledge-toc a[aria-current] { border-left-color: var(--primary); }
+}
+@media (min-width: 1280px) {
+  .knowledge-article { --rail: 20.5rem; --reach: 4.5rem; }
+  .knowledge-body .knowledge-toc { width: 15rem; }
+}
+@media (min-width: 1440px) {
+  .knowledge-article { --rail: 21rem; --reach: 6rem; }
 }
 @media (max-width: 479px) {
   .knowledge-body { font-size: 1rem; }
