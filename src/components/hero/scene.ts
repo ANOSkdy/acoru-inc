@@ -1,8 +1,9 @@
 import { drawPart, fillMark, heroColors, markBounds, parts, roundRect, type Pen } from "./shapes";
 
-// Scroll timeline of the invention hero (詳細設計書「進行表」). Every visual
-// state is derived from the progress p alone, so scrolling up or down shows
-// the same picture at the same position.
+// Timeline of the invention hero (詳細設計書「進行表」). Every visual state is
+// derived from the progress p alone. The box opening and the parts (p < INTRO_END)
+// play once on load; from there on, scrolling drives the case cards, so
+// scrolling up or down shows the same picture at the same position.
 export const timeline = {
   land: [0, 0.08], open: [0.08, 0.16], parts: [0.16, 0.45], exit: [0.45, 0.55],
   launch: [0.55, 0.62], descend: [0.62, 0.9], handoff: [0.9, 1],
@@ -29,6 +30,16 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 export function getHeroProgress(top: number, height: number, stageHeight: number) {
   const range = height - stageHeight;
   return range > 0 ? clamp(-top / range) : 0;
+}
+
+// Box and parts play on a clock, not on scroll.
+export const INTRO_END = timeline.exit[0];
+export const INTRO_MS = 2400;
+
+// Scene progress from the intro clock (0..1) and the scroll position (0..1).
+// Any scroll takes over from the intro, starting from the finished pose.
+export function sceneProgress(scroll: number, intro: number) {
+  return scroll > 0 ? INTRO_END + (1 - INTRO_END) * scroll : INTRO_END * clamp(intro);
 }
 
 // HTML overlays follow the same timeline as the canvas.
@@ -234,4 +245,4 @@ export function drawScene(pen: Pen, p: number, layout: SceneLayout) {
 }
 
 // 箱とパーツが並んだ完成形（静止画・OGP用）。
-export const STATIC_PROGRESS = timeline.parts[1];
+export const STATIC_PROGRESS = INTRO_END;

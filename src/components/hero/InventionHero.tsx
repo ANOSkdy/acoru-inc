@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 import { brandMessage, primaryCta, valueMessage } from "@/lib/messaging";
-import { drawScene, getHeroProgress, getSceneLayout, overlayState, type CardRect, type Rect, type SceneLayout } from "./scene";
+import { drawScene, getHeroProgress, getSceneLayout, INTRO_MS, overlayState, sceneProgress, type CardRect, type Rect, type SceneLayout } from "./scene";
 import "./invention-hero.css";
 
 export type HeroCase = { slug: string; company: string; headline: string; tag: string; image?: string };
@@ -38,6 +38,8 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let layout: SceneLayout | null = null;
     let scale = 1, frame = 0, inView = true, motion = false;
+    // The intro clock runs only while the hero is on screen.
+    let introElapsed = 0, introLast = 0;
 
     const setAccessible = (element: HTMLElement, hidden: boolean) => {
       if (element.getAttribute("aria-hidden") !== String(hidden)) element.setAttribute("aria-hidden", String(hidden));
@@ -68,7 +70,11 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
       if (!motion || !context) return;
       if (!layout) build();
       const bounds = hero.getBoundingClientRect();
-      const p = getHeroProgress(bounds.top, hero.offsetHeight, stage.offsetHeight);
+      const scroll = getHeroProgress(bounds.top, hero.offsetHeight, stage.offsetHeight);
+      const now = performance.now();
+      if (introElapsed < INTRO_MS) introElapsed = scroll > 0 ? INTRO_MS : introElapsed + Math.min(50, introLast ? now - introLast : 0);
+      introLast = now;
+      const p = sceneProgress(scroll, introElapsed / INTRO_MS);
       context.setTransform(scale, 0, 0, scale, 0, 0);
       drawScene(context, p, layout!);
       const state = overlayState(p);
@@ -77,9 +83,11 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
       head.style.opacity = String(state.headOpacity);
       for (const card of cards) card.style.opacity = String(state.cardsOpacity);
       setAccessible(region, !state.casesActive);
+      if (introElapsed < INTRO_MS) schedule();
     };
     const schedule = () => {
       if (motion && inView && !document.hidden && !frame) frame = window.requestAnimationFrame(render);
+      else if (!frame) introLast = 0;
     };
     const invalidate = () => { layout = null; schedule(); };
     const reset = () => {
@@ -91,6 +99,7 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
     };
     const update = () => {
       motion = Boolean(context) && !preference.matches;
+      introElapsed = 0; introLast = 0;
       hero.dataset.scrollMotion = String(motion);
       reset();
       invalidate();

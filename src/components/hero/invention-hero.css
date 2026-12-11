@@ -75,8 +75,9 @@
 .inv-case-more { color: var(--inv-bg); font-size: 13px; font-weight: 600; }
 .inv-case:hover .inv-case-more { text-decoration: underline; }
 
-/* スクロール演出：区間250vh、ステージ100vhを固定。事例はステージ上の同じ位置に重ねる。 */
-.inv-hero[data-scroll-motion="true"] { height: 250vh; }
+/* 箱とパーツは読み込み時に自動再生。スクロールは事例カードの登場だけを動かす（区間200vh、ステージ100vhを固定）。
+   事例はステージ上の同じ位置に重ねる。 */
+.inv-hero[data-scroll-motion="true"] { height: 200vh; }
 .inv-hero[data-scroll-motion="true"] .inv-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
 .inv-hero[data-scroll-motion="true"] .inv-screen { position: absolute; inset: 0; height: auto; min-height: 0; }
 .inv-hero[data-scroll-motion="true"] .inv-cases { position: absolute; inset: 0; padding: calc(var(--acoru-header-height) + 24px) clamp(16px, 6vw, 96px) 40px; }

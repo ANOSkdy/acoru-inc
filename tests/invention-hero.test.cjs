@@ -152,16 +152,17 @@ function mountHero({ reduced = false, canvas = true } = {}) {
     cancelAnimationFrame: (id) => frames.delete(id),
     addEventListener: (type, cb) => listeners.set(type, cb), removeEventListener: (type) => listeners.delete(type),
   };
+  const clock = { time: 1000, now() { return this.time; } };
   const document = { hidden: false, querySelector: () => node({ left: 0, top: 0, width: 1440, height: 78 }), addEventListener() {}, removeEventListener() {} };
   const { InventionHero } = load("src/components/hero/InventionHero.tsx", {
     useRef: () => ({ current: hero }), useEffect: (cb) => { effect = cb; },
-  }, { window, document, ResizeObserver: Observer, IntersectionObserver: Observer });
+  }, { window, document, performance: clock, ResizeObserver: Observer, IntersectionObserver: Observer });
   const cases = [0, 1, 2].map((i) => ({ slug: `case-${i}`, company: `会社${i}`, headline: `実現${i}`, tag: `業種${i}` }));
   const tree = InventionHero({ cases });
   const cleanup = effect();
   const advance = () => { const pending = [...frames.values()]; frames.clear(); pending.forEach((cb) => cb()); };
   const scrollTo = (p) => { bounds.top = -p * (2250 - 900); listeners.get("scroll")(); advance(); };
-  return { tree, hero, elements, cards, frames, pen, cleanup, scrollTo, advance, preference };
+  return { tree, hero, elements, cards, frames, pen, cleanup, scrollTo, advance, preference, clock };
 }
 
 function nodes(tree) {
@@ -209,6 +210,28 @@ test("scrolling hands the copy over to the case cards, with matching inert state
   assert.equal(scene.frames.size, 0);
 });
 
+test("the box and parts play on load without scrolling, then stop", () => {
+  const hero = mountHero();
+  const strokes = () => hero.pen.calls.filter(([name]) => name === "stroke").length;
+  let frames = 0;
+  while (hero.frames.size && frames < 500) { hero.pen.calls.length = 0; hero.clock.time += 16; hero.advance(); frames++; }
+  assert.ok(frames > 100 && frames < 200, `about ${scene.INTRO_MS / 16} frames, got ${frames}`);
+  assert.equal(hero.frames.size, 0, "no frames are requested once the intro has finished");
+  hero.scrollTo(0);
+  assert.ok(strokes() > 0, "the finished pose shows the parts at the top of the page");
+  assert.equal(hero.elements[".inv-copy"].style.opacity, "1");
+  hero.cleanup();
+});
+
+test("scroll maps onto the card part of the timeline only", () => {
+  assert.equal(scene.sceneProgress(0, 0), 0);
+  assert.equal(scene.sceneProgress(0, 0.5), scene.INTRO_END / 2);
+  assert.equal(scene.sceneProgress(0, 1), scene.INTRO_END);
+  assert.equal(scene.sceneProgress(0.01, 0), scene.INTRO_END + (1 - scene.INTRO_END) * 0.01, "scrolling skips the rest of the intro");
+  assert.equal(scene.sceneProgress(1, 0.2), 1);
+  assert.equal(scene.INTRO_END, scene.timeline.exit[0]);
+});
+
 test("reduced motion and missing canvas keep the static, fully interactive layout", () => {
   for (const options of [{ reduced: true }, { canvas: false }]) {
     const scene = mountHero(options);
@@ -221,9 +244,9 @@ test("reduced motion and missing canvas keep the static, fully interactive layou
   }
 });
 
-test("CSS holds a fixed 250vh section, a sticky stage and the static fallback", () => {
+test("CSS holds a fixed 200vh section, a sticky stage and the static fallback", () => {
   const css = fs.readFileSync(path.join(root, "src/components/hero/invention-hero.css"), "utf8");
-  assert.match(css, /\[data-scroll-motion="true"\] \{ height: 250vh; \}/);
+  assert.match(css, /\[data-scroll-motion="true"\] \{ height: 200vh; \}/);
   assert.match(css, /position: sticky/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /\[data-scroll-motion="false"\] \.inv-static \{ display: block; \}/);
