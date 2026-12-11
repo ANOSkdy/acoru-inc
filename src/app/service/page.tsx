@@ -70,10 +70,9 @@ export default function ServicePage() {
           <div className="space-y-6">
             <div className="max-w-4xl space-y-4">
               <p className="text-[12px] font-semibold tracking-[0.26em] text-slate-500">サービス・料金</p>
-              <h1 className="text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-3xl">
-                {systemAxis.title}
-                <br className="sm:hidden" />
-                {productAxis.title}
+              <h1 className="flex flex-col text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:flex-row sm:gap-x-[1em] sm:text-3xl">
+                <span>{systemAxis.title}</span>
+                <span>{productAxis.title}</span>
               </h1>
               <p className="max-w-3xl text-sm leading-7 text-slate-700 sm:text-base">
                 日々の業務の困りごとも、新しい事業の構想も。まず話を聞かせてください。業務システムや業務データ基盤、AIは、その「できたらいいな」を実現するための手段として選びます。紙やExcelのままでも始められます。
@@ -99,7 +98,7 @@ export default function ServicePage() {
           <div className="space-y-12">
             <div className="space-y-2">
               <p className="text-[12px] font-semibold tracking-[0.26em] text-slate-500">サービス</p>
-              <h2 className="text-xl font-semibold leading-snug tracking-tight text-slate-900 sm:text-2xl">まず話を聞かせてください。そのあとは、発明を育てます。</h2>
+              <h2 className="text-xl font-semibold leading-snug tracking-tight text-slate-900 sm:text-2xl">まず話を聞き、つくったあとも発明を育てます</h2>
             </div>
 
             <section id={systemAxis.id} aria-labelledby={`${systemAxis.id}-title`} className="space-y-5">

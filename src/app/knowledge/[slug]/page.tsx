@@ -77,7 +77,7 @@ export default async function KnowledgeArticlePage({ params }: Props) {
 
         <aside className="knowledge-cta" aria-labelledby="knowledge-cta-title">
           <div>
-            <h2 id="knowledge-cta-title">まずは現状をお聞かせください。</h2>
+            <h2 id="knowledge-cta-title">まずは現状をお聞かせください</h2>
             <p>紙やExcelのままでも構いません。記録と集計の流れを伺いながら、一緒に整理します。</p>
           </div>
           <ConsultationLink slug={article.slug} />

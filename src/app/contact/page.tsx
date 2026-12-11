@@ -30,7 +30,7 @@ export default async function ContactPage({ searchParams }: {
             <p className="text-[12px] font-semibold tracking-[0.26em] text-slate-500">お問い合わせ</p>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
               アイデアの段階から、
-              ご相談ください。
+              ご相談ください
             </h1>
             <div className="space-y-2 text-sm leading-relaxed text-slate-600 sm:text-base">
               <p>

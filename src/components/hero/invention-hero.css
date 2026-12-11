@@ -33,7 +33,7 @@
 }
 .inv-hero[data-scroll-motion="false"] .inv-static { display: block; }
 .inv-hero:not([data-scroll-motion="true"]) .inv-canvas { display: none; }
-@media (prefers-reduced-motion: reduce) { .inv-static { display: block; } .inv-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .inv-static { display: block; } .inv-btn, .inv-case-thumb img { transition: none; } }
 
 .inv-copy {
   position: absolute; z-index: 2; left: clamp(16px, 6vw, 96px); top: 50%;
@@ -62,9 +62,13 @@
 .inv-case-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin: 0; padding: 0; list-style: none; }
 .inv-case-list > li { display: flex; }
 .inv-case {
-  display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: clamp(180px, 30vh, 260px); padding: 24px;
+  display: flex; flex: 1; flex-direction: column; overflow: hidden;
   border-radius: 16px; background: var(--inv-card); color: var(--inv-ink); text-decoration: none;
 }
+.inv-case-thumb { position: relative; display: block; flex: none; aspect-ratio: 16 / 9; max-height: 28vh; background: var(--inv-soft); overflow: hidden; }
+.inv-case-thumb img { object-fit: cover; transition: transform .4s; }
+.inv-case:hover .inv-case-thumb img { transform: scale(1.03); }
+.inv-case-body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 20px 24px 24px; }
 .inv-case-tag { align-self: flex-start; padding: 2px 12px; border-radius: 999px; background: var(--inv-bg); color: var(--inv-fg); font-size: 12px; font-weight: 600; }
 .inv-case-company { color: var(--inv-ink-soft); font-size: 13px; font-weight: 600; line-height: 1.5; }
 .inv-case h3 { flex: 1; margin: 0; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.45; }
@@ -89,7 +93,9 @@
   .inv-cases { gap: 12px; }
   .inv-hero[data-scroll-motion="true"] .inv-cases { justify-content: flex-start; padding: calc(var(--acoru-header-height) + 16px) 16px 16px; }
   .inv-case-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .inv-case { gap: 4px; min-height: 0; padding: 14px 16px; }
+  .inv-case { flex-direction: row; align-items: stretch; }
+  .inv-case-thumb { width: 96px; aspect-ratio: auto; max-height: none; }
+  .inv-case-body { gap: 4px; min-width: 0; padding: 12px 14px; }
   .inv-case-company { font-size: 12px; }
   .inv-case h3 { font-size: 16px; }
 }

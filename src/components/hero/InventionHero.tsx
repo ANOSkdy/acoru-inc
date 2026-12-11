@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 import { brandMessage, primaryCta, valueMessage } from "@/lib/messaging";
-import { drawScene, getHeroProgress, getSceneLayout, overlayState, type Rect, type SceneLayout } from "./scene";
+import { drawScene, getHeroProgress, getSceneLayout, overlayState, type CardRect, type Rect, type SceneLayout } from "./scene";
 import "./invention-hero.css";
 
-export type HeroCase = { slug: string; company: string; headline: string; tag: string };
+export type HeroCase = { slug: string; company: string; headline: string; tag: string; image?: string };
 
 const MOBILE = 760;
 
@@ -47,6 +47,13 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
       const bounds = element.getBoundingClientRect();
       return { x: bounds.left - origin.left, y: bounds.top - origin.top, w: bounds.width, h: bounds.height };
     };
+    const cardRect = (card: HTMLElement, origin: DOMRect): CardRect => {
+      const rect = relative(card, origin);
+      const image = card.querySelector(".inv-case-thumb");
+      if (!image) return rect;
+      const thumb = relative(image, origin);
+      return { ...rect, thumb: { ...thumb, x: thumb.x - rect.x, y: thumb.y - rect.y } };
+    };
     const build = () => {
       const origin = stage.getBoundingClientRect();
       const width = stage.clientWidth, height = stage.clientHeight;
@@ -54,7 +61,7 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
       const header = document.querySelector("header")?.getBoundingClientRect().height ?? 78;
-      layout = getSceneLayout(width, height, sceneRegion(width, height, header, relative(copy, origin)), cards.map((card) => relative(card, origin)));
+      layout = getSceneLayout(width, height, sceneRegion(width, height, header, relative(copy, origin)), cards.map((card) => cardRect(card, origin)));
     };
     const render = () => {
       frame = 0;
@@ -128,7 +135,7 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
           <div className="inv-cases-head">
             <div>
               <p className="inv-eyebrow">導入事例</p>
-              <h2 id="inv-cases-title">「できたらいいな」が、形になった現場。</h2>
+              <h2 id="inv-cases-title">「できたらいいな」が、形になった現場</h2>
             </div>
             <Link className="inv-more" href="/cases">導入事例一覧へ <span aria-hidden="true">→</span></Link>
           </div>
@@ -136,10 +143,17 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
             {cases.map((item) => (
               <li key={item.slug} data-case-card>
                 <Link className="inv-case" href={`/cases/${item.slug}`}>
-                  <span className="inv-case-tag">{item.tag}</span>
-                  <span className="inv-case-company">{item.company}</span>
-                  <h3>{item.headline}</h3>
-                  <span className="inv-case-more">事例を読む <span aria-hidden="true">→</span></span>
+                  {item.image && (
+                    <span className="inv-case-thumb">
+                      <Image src={item.image} alt="" fill sizes="(min-width: 761px) 33vw, 96px" />
+                    </span>
+                  )}
+                  <span className="inv-case-body">
+                    <span className="inv-case-tag">{item.tag}</span>
+                    <span className="inv-case-company">{item.company}</span>
+                    <h3>{item.headline}</h3>
+                    <span className="inv-case-more">事例を読む <span aria-hidden="true">→</span></span>
+                  </span>
                 </Link>
               </li>
             ))}

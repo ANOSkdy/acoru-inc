@@ -175,7 +175,10 @@ test("home keeps hero → business → wishes → news → contact, with the sam
   const page = fs.readFileSync(path.join(__dirname, "../src/app/page.tsx"), "utf8");
   const order = ["<InventionHero", 'id="business"', 'id="questions"', 'id="latest-news"', 'id="contact"'].map((marker) => page.indexOf(marker));
   assert.ok(order.every((index, i) => index >= 0 && (i === 0 || index > order[i - 1])), "section order");
-  assert.doesNotMatch(page, /service-main\.jpg|<Image|<footer/);
+  assert.doesNotMatch(page, /service-main\.jpg|<footer/);
+  // The only image on the page outside the hero is the broadcast still, linked to the video.
+  assert.deepEqual(page.match(/<Image [^>]*src="[^"]+"/g), ['<Image src="/osasal-hero-hbc.webp"']);
+  assert.match(page, /href="\/osasal#broadcast"/);
   assert.match(page, /wishes\.map/);
   assert.match(page, /overflow-hidden rounded-\[32px\] border border-slate-200 bg-slate-50\/70/);
   assert.match(page, /n\.category \?\? "NEWS"/);

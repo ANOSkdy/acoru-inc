@@ -10,7 +10,7 @@ export const primaryCta = { label: "アイデアを相談する", href: "/contac
 export const businessAxes = [
   {
     id: "system",
-    title: "仕組みの発明。",
+    title: "仕組みの発明",
     en: "BUSINESS APPLICATION",
     lead: "日々の業務の「できたらいいな」を、現場で使い続けられる仕組みにします。",
     items: ["業務システム開発", "業務データ基盤", "AI・IoT活用", "業務自動化"],
@@ -18,7 +18,7 @@ export const businessAxes = [
   },
   {
     id: "product",
-    title: "事業の発明。",
+    title: "事業の発明",
     en: "DIGITAL PRODUCT",
     lead: "企業のアイデアを、新しい事業にします。構想の整理から、使われるプロダクトに育つまで。",
     items: ["プロダクト企画", "Webアプリ開発", "ユーザー行動分析", "プロダクトグロース"],
@@ -28,7 +28,7 @@ export const businessAxes = [
 
 export const nurtureAxis = {
   id: "nurture",
-  title: "発明を、育てる。",
+  title: "発明を、育てる",
   lead: "生まれた仕組みとプロダクトを、使い続けられる形に育てます。",
   items: ["デジタル顧問", "保守運用", "継続改善"],
   href: "/service#nurture",
@@ -154,7 +154,7 @@ export const pageMeta = {
   },
   service: {
     title: "サービス・料金 | 業務システム開発・デジタルプロダクト開発 | Acoru合同会社",
-    description: "日々の業務の困りごとは「仕組みの発明。」、新しい事業の構想は「事業の発明。」で形にします。業務データ診断（15万円）、Osasal（月額7万円〜）、デジタル顧問（月額7万円〜）。価格は税抜です。",
+    description: "日々の業務の困りごとは「仕組みの発明」、新しい事業の構想は「事業の発明」で形にします。業務データ診断（15万円）、Osasal（月額7万円〜）、デジタル顧問（月額7万円〜）。価格は税抜です。",
   },
   about: {
     title: "Acoruについて | 札幌の業務システム・プロダクト開発会社 | Acoru合同会社",

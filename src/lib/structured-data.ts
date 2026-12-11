@@ -44,7 +44,7 @@ export function siteGraph() {
       "@type": "Service", name: "業務システム開発・デジタルプロダクト開発", url: "https://acoru.jp/service",
       provider: { "@id": ORGANIZATION_ID },
       image: "https://acoru.jp/acoru-logo.png", areaServed: "北海道", serviceType: "業務システム開発・デジタルプロダクト開発",
-      description: "日々の業務の困りごとを使い続けられる仕組みにする「仕組みの発明。」と、企業のアイデアを新しい事業にする「事業の発明。」。業務データ基盤やAIを実現の手段に、北海道の中小企業の「できたらいいな」を形にします。",
+      description: "日々の業務の困りごとを使い続けられる仕組みにする「仕組みの発明」と、企業のアイデアを新しい事業にする「事業の発明」。業務データ基盤やAIを実現の手段に、北海道の中小企業の「できたらいいな」を形にします。",
     },
   ];
 }

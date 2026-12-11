@@ -75,7 +75,7 @@ export default async function KnowledgePage({ searchParams }: {
 
         <aside className="knowledge-cta" aria-labelledby="knowledge-cta-title">
           <div>
-            <h2 id="knowledge-cta-title">まずは現状をお聞かせください。</h2>
+            <h2 id="knowledge-cta-title">まずは現状をお聞かせください</h2>
             <p>紙やExcelのままでも構いません。記録と集計の流れを伺いながら、一緒に整理します。</p>
           </div>
           <Link className="knowledge-cta-button" href="/contact">業務システムについて相談する</Link>

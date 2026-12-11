@@ -99,6 +99,17 @@ test("falling cards land exactly on the HTML card rectangles", () => {
   assert.ok(top(.66) < top(.7) && top(.7) < top(.78) && top(.78) === first.y);
 });
 
+test("a card with a thumbnail draws it where the HTML image sits", () => {
+  const pen = recorder();
+  const card = { x: 100, y: 200, w: 400, h: 360, thumb: { x: 0, y: 0, w: 400, h: 225 } };
+  scene.drawCard(pen, card);
+  const fills = pen.calls.filter(([name]) => name === "=fillStyle").map(([, color]) => color);
+  assert.deepEqual(fills.slice(0, 2), ["#FDFCFF", "#DCD8EE"]);
+  const starts = pen.calls.filter(([name]) => name === "moveTo");
+  assert.ok(starts.some(([, x, y]) => x === 116 && y === 200), "thumbnail at the card's top");
+  assert.ok(starts.slice(2).every(([, , y]) => y >= 425), "text sits below the thumbnail");
+});
+
 test("parts stay on screen at 360px wide", () => {
   const layout = scene.getSceneLayout(360, 740, { x: 12, y: 90, w: 336, h: 330 });
   for (const point of layout.partTargets) {
@@ -114,7 +125,7 @@ function mountHero({ reduced = false, canvas = true } = {}) {
   const listeners = new Map();
   const node = (rect = { left: 0, top: 0, width: 400, height: 200 }) => ({
     style: { setProperty(k, v) { this[k] = v; }, removeProperty(k) { delete this[k]; } },
-    attributes: new Map(), inert: false, dataset: {}, clientWidth: 1440, clientHeight: 900, offsetHeight: 900,
+    attributes: new Map(), inert: false, dataset: {}, querySelector: () => null, clientWidth: 1440, clientHeight: 900, offsetHeight: 900,
     setAttribute(k, v) { this.attributes.set(k, v); }, getAttribute(k) { return this.attributes.get(k); },
     getBoundingClientRect: () => ({ ...rect, right: rect.left + rect.width, bottom: rect.top + rect.height }),
   });
@@ -225,7 +236,8 @@ test("the static image is the finished pose in brand colours only", () => {
   const svg = fs.readFileSync(path.join(root, "public/hero-static.svg"), "utf8");
   assert.match(svg, /^<svg [^>]*viewBox="0 0 640 560"/);
   assert.match(svg, /aria-label="Acoruのロゴ入りの箱と、ヘルメット・トラック・ノートパソコン・現場データ・ドライバー・モップ"/);
-  const allowed = new Set(["#534491", "#5e4f9c", "#46397f", "#3e3370", "#f8f7fb"]);
+  // White box with the purple mark, so it stands out from the purple background.
+  const allowed = new Set(["#534491", "#ffffff", "#f3f1f9", "#ddd8ee", "#b9afda", "#f8f7fb"]);
   for (const color of svg.match(/#[0-9a-f]{6}\b/gi)) assert.ok(allowed.has(color.toLowerCase()), color);
   assert.ok(fs.statSync(path.join(root, "public/acoru-og.png")).size > 10_000);
 });

@@ -49,7 +49,7 @@ export default async function AboutPage() {
             <h1 className="text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-3xl">
               私たちは、
               <br className="hidden sm:inline" />
-              「こんなことができたらいいな」を形にする会社です。
+              「こんなことができたらいいな」を形にする会社です
             </h1>
             <div className="space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
               <p className="font-semibold text-[#534491]">{brandMessage}</p>

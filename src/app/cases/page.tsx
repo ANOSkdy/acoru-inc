@@ -34,7 +34,7 @@ export default async function CasesPage() {
           <div className="space-y-3">
             <p className="text-[12px] font-semibold tracking-[0.26em] text-slate-500">導入事例</p>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-              「できたらいいな」が、形になった現場。
+              「できたらいいな」が、形になった現場
             </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
               現場の「できたらいいな」が、形になった記録です。北海道の建設・運送現場のAI日報から、JR北海道向けの業務システム刷新まで、Acoruが参画・支援したプロジェクトを「課題」と「実現したこと」からご紹介します。
@@ -56,7 +56,7 @@ export default async function CasesPage() {
               )}
               <div className="space-y-5 p-6 sm:p-8">
                 <p className="text-[11px] font-semibold tracking-[0.2em] text-white/70">注目の事例｜{featured.industry || "建設業"}｜{featured.clientName}</p>
-                <h2 id="featured-case" className="text-xl font-semibold leading-snug sm:text-2xl">スマホをかざすだけで、<br className="hidden sm:inline" />日報が完成する。</h2>
+                <h2 id="featured-case" className="text-xl font-semibold leading-snug sm:text-2xl">スマホをかざすだけで、<br className="hidden sm:inline" />日報が完成する</h2>
                 <dl className="grid grid-cols-3 gap-4">
                   {featuredStats.map((stat) => (
                     <div key={stat.label} className="flex flex-col-reverse">

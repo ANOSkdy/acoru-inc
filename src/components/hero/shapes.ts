@@ -7,12 +7,16 @@ export type Pen = Pick<CanvasRenderingContext2D,
   | "quadraticCurveTo" | "arc" | "closePath" | "fill" | "stroke" | "clearRect"
   | "fillStyle" | "strokeStyle" | "lineWidth" | "lineJoin" | "lineCap" | "globalAlpha">;
 
-// #534491 and its darker/lighter steps only (詳細設計書「表現ルール」).
+// #534491, white and light tints of #534491 only (詳細設計書「表現ルール」).
+// The box is white so it stands out from the purple background; the mark is purple.
 export const heroColors = {
   bg: "#534491",
-  top: "#5E4F9C",
-  logoFace: "#46397F",
-  sideFace: "#3E3370",
+  top: "#F3F1F9",
+  logoFace: "#FFFFFF",
+  sideFace: "#DDD8EE",
+  inside: "#B9AFDA",
+  mark: "#534491",
+  thumb: "#DCD8EE",
   line: "#F8F7FB",
   card: "#FDFCFF",
 } as const;

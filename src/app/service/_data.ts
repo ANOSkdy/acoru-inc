@@ -35,7 +35,7 @@ export const services: Service[] = [
     axis: "system",
     ...plan("業務データ診断"),
     name: "業務データ診断",
-    category: "仕組みの発明。｜現状把握・改善の進め方",
+    category: "仕組みの発明｜現状把握・改善の進め方",
     shortDescription:
       "「月末を待たずに数字が見えたら」。その実現に向けて、紙・Excel・日報と担当者の手作業を洗い出し、何から整えるかを整理します。",
     overview:
@@ -100,7 +100,7 @@ export const services: Service[] = [
     axis: "system",
     ...plan("業務システム"),
     name: "業務システム（Osasal）",
-    category: "仕組みの発明。｜日報・勤怠の記録と集計",
+    category: "仕組みの発明｜日報・勤怠の記録と集計",
     related: { href: "/osasal", label: "Osasal（AI日報）の製品ページを見る" },
     shortDescription:
       "スマホをかざすだけで、日報が完成する。Osasal（AI日報）を基本に、現場の記録をそのまま集計と経営の数字につなげます。",
@@ -136,7 +136,7 @@ export const services: Service[] = [
     axis: "nurture",
     ...plan("デジタル顧問"),
     name: "デジタル顧問",
-    category: "発明を、育てる。｜業務改善の伴走（システムなし）",
+    category: "発明を、育てる｜業務改善の伴走（システムなし）",
     shortDescription:
       "生まれた仕組みを、使い続けられる形に育てる。社外の相談役として、業務とツールの見直しを月額で伴走します。前に入れた仕組みが合わなかった会社さまにも。",
     overview:

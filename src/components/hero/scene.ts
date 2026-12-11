@@ -10,11 +10,13 @@ export const timeline = {
 
 export type Rect = { x: number; y: number; w: number; h: number };
 export type Point = { x: number; y: number };
+// A case card's rect, with its thumbnail rect (relative to the card) when it has one.
+export type CardRect = Rect & { thumb?: Rect };
 export type SceneLayout = {
   width: number; height: number;
   k: number; cx: number; cy: number; side: number;
   partSize: number; partTargets: Point[];
-  cards: Rect[];
+  cards: CardRect[];
 };
 
 export const clamp = (value: number) => Math.min(1, Math.max(0, value));
@@ -60,7 +62,7 @@ const cubeBounds = (() => {
 })();
 
 // Fits the box and the arc of parts into the free region beside the copy.
-export function getSceneLayout(width: number, height: number, region: Rect, cards: Rect[] = []): SceneLayout {
+export function getSceneLayout(width: number, height: number, region: Rect, cards: CardRect[] = []): SceneLayout {
   const partSize = Math.max(34, Math.min(84, Math.min(region.w, region.h) * 0.16));
   const side = Math.max(60, Math.min(region.w * 0.36, region.h * 0.34, 240));
   const k = side / 2;
@@ -118,7 +120,7 @@ function drawBox(pen: Pen, p: number, layout: SceneLayout) {
     const points = flap(layout, k, cy, side, angle);
     // A closed flap shows its top; once its winding flips we see its inside.
     const closed = Math.sign(area(flap(layout, k, cy, side, 0)));
-    polygon(pen, points, Math.sign(area(points)) === closed ? heroColors.top : heroColors.sideFace);
+    polygon(pen, points, Math.sign(area(points)) === closed ? heroColors.top : heroColors.inside);
   };
 
   pen.save();
@@ -134,10 +136,10 @@ function drawBox(pen: Pen, p: number, layout: SceneLayout) {
   const [vx, vy] = P([-markBounds.cx * scale, (markBounds.cy - 1) * scale, 1]);
   pen.save();
   pen.transform(ux - ox, uy - oy, vx - ox, vy - oy, ox, oy);
-  pen.fillStyle = heroColors.line;
+  pen.fillStyle = heroColors.mark;
   fillMark(pen);
   pen.restore();
-  if (angle > 0) polygon(pen, opening, heroColors.sideFace);
+  if (angle > 0) polygon(pen, opening, heroColors.inside);
   if (!backFlapBehind) paintFlap(-1);
   paintFlap(1);
   pen.restore();
@@ -170,17 +172,28 @@ function drawParts(pen: Pen, p: number, layout: SceneLayout) {
   });
 }
 
-export function drawCard(pen: Pen, { x, y, w, h }: Rect) {
-  const unit = Math.min(h * 0.14, 18);
-  const pad = Math.min(w, h) * 0.12;
+export function drawCard(pen: Pen, { x, y, w, h, thumb }: CardRect) {
   pen.fillStyle = heroColors.card;
   pen.beginPath(); roundRect(pen, x, y, w, h, 16); pen.fill();
+  // The thumbnail stands in for the case's hero image until the HTML card takes over.
+  let top = y, height = h;
+  if (thumb) {
+    pen.fillStyle = heroColors.thumb;
+    pen.beginPath(); roundRect(pen, x + thumb.x, y + thumb.y, thumb.w, thumb.h, Math.min(16, thumb.h / 4)); pen.fill();
+    const below = thumb.y + thumb.h;
+    // Side-by-side (phones): text runs right of the thumbnail; stacked: below it.
+    if (thumb.x + thumb.w < w * 0.5) { x += thumb.x + thumb.w; w -= thumb.x + thumb.w; }
+    else { top = y + below; height = h - below; }
+  }
+  const unit = Math.min(height * 0.14, 18);
+  const pad = Math.min(w, height) * 0.12;
   pen.fillStyle = heroColors.bg;
-  pen.beginPath(); roundRect(pen, x + pad, y + pad, w * 0.36, unit, unit / 2); pen.fill();
+  pen.beginPath(); roundRect(pen, x + pad, top + pad, w * 0.36, unit, unit / 2); pen.fill();
   pen.save();
   pen.globalAlpha *= 0.2;
   for (const [row, length] of [[2.2, 0.5], [3.6, 0.82], [4.8, 0.64]] as const) {
-    pen.beginPath(); roundRect(pen, x + pad, y + pad + unit * row, (w - pad * 2) * length, unit * 0.62, unit * 0.31); pen.fill();
+    if (pad + unit * (row + 0.62) > height) break;
+    pen.beginPath(); roundRect(pen, x + pad, top + pad + unit * row, (w - pad * 2) * length, unit * 0.62, unit * 0.31); pen.fill();
   }
   pen.restore();
 }
