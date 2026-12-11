@@ -29,7 +29,7 @@
 .inv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .inv-static {
   display: none; position: absolute; object-fit: contain; object-position: center bottom;
-  top: calc(var(--acoru-header-height) + 24px); bottom: 40px; right: clamp(16px, 4vw, 64px); width: calc(100% - min(46vw, 560px) - clamp(16px, 6vw, 96px) - 64px); height: auto;
+  top: calc(var(--acoru-header-height) + 24px); bottom: 40px; right: clamp(16px, 4vw, 64px); width: calc(100% - min(46vw, 760px) - clamp(16px, 6vw, 96px) - 64px); height: auto;
 }
 .inv-hero[data-scroll-motion="false"] .inv-static { display: block; }
 .inv-hero:not([data-scroll-motion="true"]) .inv-canvas { display: none; }
@@ -37,10 +37,13 @@
 
 .inv-copy {
   position: absolute; z-index: 2; left: clamp(16px, 6vw, 96px); top: 50%;
-  width: min(46vw, 560px); transform: translateY(-50%); margin-top: calc(var(--acoru-header-height) / 2);
+  width: min(46vw, 760px); transform: translateY(-50%); margin-top: calc(var(--acoru-header-height) / 2);
 }
 .inv-eyebrow { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .08em; color: var(--inv-soft); }
-.inv-copy h1 { margin: .4em 0 .5em; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.3; }
+/* 見出しは2行固定。1行目「…」の15文字がコピー欄の幅にちょうど収まる大きさにする */
+.inv-copy { container-type: inline-size; }
+.inv-copy h1 { margin: .4em 0 .5em; font-size: min(calc(100cqi / 15.6), 60px); line-height: 1.3; }
+.inv-title-line { display: block; white-space: nowrap; }
 .inv-copy > p:not(.inv-eyebrow) { margin: 0; max-width: 32em; color: var(--inv-soft); }
 .inv-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .inv-btn {
@@ -86,7 +89,6 @@
 
 @media (max-width: 760px) {
   .inv-copy { top: auto; right: 16px; bottom: 40px; left: 16px; width: auto; transform: none; margin: 0; }
-  .inv-copy h1 { font-size: clamp(24px, 7vw, 32px); }
   .inv-copy > p:not(.inv-eyebrow) { font-size: 14px; }
   .inv-ctas { margin-top: 18px; }
   .inv-btn { min-height: 44px; }

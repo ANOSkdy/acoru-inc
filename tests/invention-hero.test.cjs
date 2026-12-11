@@ -182,6 +182,8 @@ test("HTML carries the h1, CTA and case cards; the canvas is decoration only", (
   const h1 = all.filter((node) => node.type === "h1");
   assert.equal(h1.length, 1);
   assert.equal(text(h1[0]), "「こんなことができたらいいな」を、発明する。");
+  // Two fixed lines: the quote, then the verb.
+  assert.deepEqual(nodes(h1[0]).filter((node) => node.props?.className === "inv-title-line").map(text), ["「こんなことができたらいいな」", "を、発明する。"]);
   assert.match(text(scene.tree), /日々の仕事の困りごとから、まだ世の中にないサービスの構想まで。/);
   assert.ok(all.some((node) => node.props?.href === "/contact" && /アイデアを相談する/.test(text(node))));
   assert.equal(all.find((node) => node.type === "canvas").props["aria-hidden"], "true");
@@ -248,6 +250,8 @@ test("CSS holds a fixed 200vh section, a sticky stage and the static fallback", 
   const css = fs.readFileSync(path.join(root, "src/components/hero/invention-hero.css"), "utf8");
   assert.match(css, /\[data-scroll-motion="true"\] \{ height: 200vh; \}/);
   assert.match(css, /position: sticky/);
+  assert.match(css, /\.inv-title-line \{ display: block; white-space: nowrap; \}/);
+  assert.match(css, /font-size: min\(calc\(100cqi \/ 15\.6\), 60px\)/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /\[data-scroll-motion="false"\] \.inv-static \{ display: block; \}/);
   // Colours: #534491, its tonal steps, and the brand whites/inks only.

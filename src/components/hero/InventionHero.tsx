@@ -11,6 +11,8 @@ import "./invention-hero.css";
 export type HeroCase = { slug: string; company: string; headline: string; tag: string; image?: string };
 
 const MOBILE = 760;
+const quoteEnd = brandMessage.indexOf("」") + 1;
+const taglineLines = [brandMessage.slice(0, quoteEnd), brandMessage.slice(quoteEnd)];
 
 // Free region for the box and parts: right of the copy on desktop, above it on phones.
 export function sceneRegion(width: number, height: number, header: number, copy: Rect): Rect {
@@ -133,7 +135,8 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
           <noscript><style>{".inv-static{display:block}"}</style></noscript>
           <div className="inv-copy">
             <p className="inv-eyebrow">北海道・札幌発</p>
-            <h1 id="inv-hero-title">{brandMessage}</h1>
+            {/* 「…」までを1行目、「を、発明する。」を2行目に固定する */}
+            <h1 id="inv-hero-title">{taglineLines.map((line) => <span key={line} className="inv-title-line">{line}</span>)}</h1>
             <p>{valueMessage}</p>
             <div className="inv-ctas">
               <Link className="inv-btn" href={primaryCta.href}>{primaryCta.label}<span aria-hidden="true">→</span></Link>
