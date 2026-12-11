@@ -37,14 +37,67 @@ test("company contact details never publish the CMS phone or legacy email", asyn
   assert.ok(html.includes('href="mailto:support@acoru.jp"'));
 });
 
-test("the contact form requires email and has no telephone input", () => {
-  const { ContactForm } = load("src/app/contact/ContactForm.tsx", {
-    "@/components/ui/Button": { Button: ({ children }) => React.createElement("button", null, children) },
+function loadChat() {
+  return load("src/app/contact/ContactChat.tsx", {
+    "@vercel/analytics": { track() {} },
+    "@/components/brand/acoru-mark": load("src/components/brand/acoru-mark.ts", {}),
+    "./chat-steps": load("src/app/contact/chat-steps.ts", {}),
   });
-  const html = renderToStaticMarkup(React.createElement(ContactForm));
-  const emailInput = html.match(/<input[^>]*name="email"[^>]*>/)?.[0];
-  assert.ok(emailInput && /\brequired(?:=|\s|\/|>)/.test(emailInput));
-  assert.ok(!html.includes('type="tel"') && !html.includes('name="phone"'));
+}
+
+test("the contact chat asks one question at a time and has no form-shaped fields", () => {
+  const { ContactChat } = loadChat();
+  const html = renderToStaticMarkup(React.createElement(ContactChat));
+  // A form-filling tool finds no name, e-mail, phone or message inputs to fill.
+  for (const name of ["personName", "email", "message", "companyName", "phone"]) assert.ok(!html.includes(`name="${name}"`), name);
+  assert.ok(!html.includes('type="tel"'));
+  assert.match(html, /role="log"/);
+  assert.match(html, /まず、ご相談の種類をお選びください/);
+  // The hidden decoy is out of sight, out of the tab order and hidden from assistive tech.
+  const decoy = html.match(/<div aria-hidden="true"[^>]*-left-\[9999px\][\s\S]*?<\/div>/)?.[0];
+  assert.ok(decoy && /name="website"/.test(decoy) && /tabindex="-1"/i.test(decoy) && /autocomplete="off"/i.test(decoy));
+});
+
+test("chat steps require a name, an e-mail and a message, and offer the six inquiry types", () => {
+  const chat = load("src/app/contact/chat-steps.ts", {});
+  const byId = Object.fromEntries(chat.steps.map((step) => [step.id, step]));
+  assert.deepEqual([...chat.steps.map((step) => step.id)], ["category", "message", "companyName", "personName", "email", "referrerName"]);
+  assert.deepEqual([...chat.inquiryTypes.map((type) => type.label)], ["業務の困りごと（仕組みの発明）", "新しいサービス・事業の構想（事業の発明）", "業務データ診断", "Osasal", "デジタル顧問", "その他"]);
+  assert.ok(byId.email.optional === false && byId.personName.optional === false && byId.message.optional === false);
+  assert.ok(byId.category.optional && byId.companyName.optional && byId.referrerName.optional);
+  assert.equal(chat.validateAnswer(byId.email, ""), "メールアドレスを入力してください。");
+  assert.equal(chat.validateAnswer(byId.email, "not-an-address"), "メールアドレスの形式をご確認ください。");
+  assert.equal(chat.validateAnswer(byId.email, "test@example.com"), null);
+  assert.equal(chat.validateAnswer(byId.companyName, ""), null);
+  assert.equal(chat.validateAnswer(byId.category, "unknown"), "ご相談の種類を選び直してください。");
+  assert.equal(chat.validateAnswer(byId.referrerName, "x".repeat(201)), "紹介者は200文字以内で入力してください。");
+  assert.equal(chat.displayAnswer(byId.category, "ai-nippo"), "Osasal");
+  assert.equal(chat.displayAnswer(byId.companyName, ""), "（スキップ）");
+  // After editing an earlier answer, the chat returns to the first unanswered question.
+  assert.equal(chat.nextStep(new Set(["category", "message"]), 1), 2);
+  assert.equal(chat.nextStep(new Set(chat.steps.map((step) => step.id)), 2), chat.steps.length);
+  const payload = chat.buildPayload({ ...chat.emptyAnswers, personName: " 山田 ", email: "a@b.jp", message: "相談" }, true, "");
+  assert.equal(payload.personName, "山田");
+  assert.equal(payload.phone, "");
+  assert.equal(payload.website, "");
+});
+
+test("submissions that fill the hidden field look accepted but are never stored", async () => {
+  const saved = [];
+  const { POST } = load("src/app/api/contact/route.ts", {
+    "next/server": { NextResponse: { json: (body, options) => Response.json(body, options) } },
+    "@/lib/content": { submitContact: async input => { saved.push(input); } },
+  });
+  const request = body => new Request("https://acoru.jp/api/contact", { method: "POST", body: JSON.stringify(body) });
+  const body = { personName: "Test", email: "test@example.com", message: "Test inquiry", privacyAgreed: true };
+  for (const website of ["https://spam.example", " x ", 1]) {
+    const response = await POST(request({ ...body, website }));
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { ok: true });
+  }
+  assert.equal(saved.length, 0);
+  assert.equal((await POST(request({ ...body, website: "" }))).status, 200);
+  assert.equal(saved.length, 1);
 });
 
 test("phone-only contact requests are rejected before storage; email requests discard phone", async () => {
@@ -77,16 +130,4 @@ test("referrer names are kept at the top of the stored message", async () => {
   assert.equal(saved[1].message, "Test inquiry");
   assert.equal((await POST(request({ ...body, referrerName: "x".repeat(201) }))).status, 400);
   assert.equal(saved.length, 2);
-});
-
-test("the contact form offers the six inquiry types and marks the type as optional", () => {
-  const { ContactForm } = load("src/app/contact/ContactForm.tsx", {
-    "@/components/ui/Button": { Button: ({ children }) => React.createElement("button", null, children) },
-  });
-  const html = renderToStaticMarkup(React.createElement(ContactForm));
-  const select = html.match(/<select[^>]*name="category"[\s\S]*?<\/select>/)[0];
-  const labels = [...select.matchAll(/<option value="([^"]+)"[^>]*>([^<]+)<\/option>/g)].map((match) => match[2]);
-  assert.deepEqual(labels, ["業務の困りごと（仕組みの発明）", "新しいサービス・事業の構想（事業の発明）", "業務データ診断", "Osasal", "デジタル顧問", "その他"]);
-  assert.ok(html.includes("お問い合わせの種別（任意）"));
-  assert.ok(!/<select[^>]*required/.test(select));
 });

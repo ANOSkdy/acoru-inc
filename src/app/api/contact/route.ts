@@ -47,6 +47,13 @@ export async function POST(request: Request) {
   }
 
   const body = parsed as Record<string, unknown>;
+  // 人には見えないダミー欄が埋まっていれば自動送信とみなし、保存せずに成功を返す
+  // （失敗を返すと、ツールが別の入力で送り直すきっかけになるため）。
+  const website = body.website;
+  if (website !== undefined && (typeof website !== "string" || website.trim() !== "")) {
+    console.warn("[api/contact] Dropped a submission that filled the hidden field.");
+    return NextResponse.json({ ok: true }, { status: 200 });
+  }
   const companyName = textField(body, "companyName", 200);
   const personName = textField(body, "personName", 200);
   const email = textField(body, "email", 320);
