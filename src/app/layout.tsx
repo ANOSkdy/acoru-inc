@@ -7,23 +7,27 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SiteMotion } from "@/components/motion/SiteMotion";
 import { heroBody, heroDisplay, heroMono } from "@/lib/hero-fonts";
+import { ogImage } from "@/lib/messaging";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://acoru.jp"),
   applicationName: "Acoru合同会社",
   title: {
-    default: "北海道の中小企業向け 業務データ基盤化支援 | Acoru合同会社",
+    default: "「こんなことができたらいいな」を、発明する。| 北海道の業務システム開発・業務データ活用 | Acoru合同会社",
     template: "%s | Acoru合同会社",
   },
   description:
-    "Acoruは、紙・Excel・日報・現場記録を整理し、AIが読める業務データへ変える会社です。北海道の中小企業向けに、現場と経営をつなぐ業務基盤づくりを支援します。",
+    "日々の仕事の困りごとから、新しいサービスの構想まで。札幌のAcoruが、建設・運送・ビルメンテナンスなど北海道の中小企業の「できたらいいな」を、業務システムとAIで形にします。",
   creator: "Acoru合同会社",
   publisher: "Acoru合同会社",
   openGraph: {
     siteName: "Acoru合同会社",
+    locale: "ja_JP",
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
+    images: [ogImage],
   },
   icons: {
     icon: "/favicon.ico",

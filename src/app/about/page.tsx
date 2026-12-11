@@ -7,22 +7,19 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { companyPositioning } from "@/lib/company-positioning";
 import { getCompanyProfile } from "@/lib/content";
+import { brandMessage, pageMetadata, valueMessage } from "@/lib/messaging";
 
 const principles = [
-  { title: "診断から始める", body: "いきなりシステムを入れるのではなく、記録がどこで生まれ、誰の手を経て数字になっているかを先に洗い出します。" },
-  { title: "紙をやめることを前提にしない", body: "現場の事情で紙が必要な会社もあります。紙を残したまま、その先の転記や集計をなくす方法から考えます。" },
-  { title: "小さく始めて、使い続けられる形に", body: "1現場・1業務から始め、入力・確認・更新が現場の負担にならない運用を一緒につくります。" },
-  { title: "技術は手段として選ぶ", body: "NFC打刻やAIも、目的は現場・事務・経営が同じ数字を見て判断できるようにすること。必要なものだけを選びます。" },
+  { title: "まず、実現したいことを聞く", body: "いきなりシステムを入れるのではなく、実現したいことと今の仕事の流れを先に伺います。業務の困りごとなら、記録がどこで生まれ、誰の手を経て数字になっているかから洗い出します。" },
+  { title: "今の道具のままでも始められる", body: "現場の事情で紙が必要な会社もあります。紙やExcelを残したまま、その先の転記や集計をなくす方法から考えます。" },
+  { title: "小さく始めて、使い続けられる形に", body: "1現場・1業務から始め、入力・確認・更新が現場の負担にならない形を一緒につくります。生まれた仕組みは、使いながら育てます。" },
+  { title: "技術は、実現の手段として選ぶ", body: "NFC打刻もAIも業務データ基盤も、目的はお客様の「できたらいいな」を形にすること。必要なものだけを選びます。" },
 ];
 
 export const runtime = "nodejs";
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
-  title: "Acoruについて | 北海道の業務データ基盤化支援会社",
-  description:
-    "Acoruが向き合っているのは、現場の記録が経営の数字になるまでの手作業です。札幌を拠点に、北海道の中小企業で診断から運用定着まで伴走します。進め方の考え方と会社情報をご紹介します。",
-};
+export const metadata: Metadata = pageMetadata("about", "/about");
 
 export default async function AboutPage() {
   const company = await getCompanyProfile();
@@ -50,16 +47,15 @@ export default async function AboutPage() {
           <div className="max-w-4xl space-y-6">
             <p className="text-[12px] font-semibold tracking-[0.26em] text-slate-500">Acoruについて</p>
             <h1 className="text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-3xl">
-              私たちが向き合っているのは、
+              私たちは、
               <br className="hidden sm:inline" />
-              現場の記録が経営の数字になるまでの手作業です。
+              「こんなことができたらいいな」を形にする会社です。
             </h1>
             <div className="space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+              <p className="font-semibold text-[#534491]">{brandMessage}</p>
+              <p>{valueMessage}</p>
               <p>
-                業種や規模は違っても、お客様から最初にいただくご相談は、ほとんどがこの手作業に行き着きます。日報を回収して転記する、Excelを突き合わせて集計する、担当者に聞かないと数字が出てこない。そこに時間がかかるほど、経営の判断は遅れていきます。
-              </p>
-              <p>
-                Acoruは札幌を拠点に、北海道の中小企業でこの「記録から数字まで」の流れを整えてきました。
+                「月末を待たずに、会社の利益が分かったら」「スマホをかざすだけで、日報が完成したら」。お客様から最初にいただくご相談は、こうした小さな「できたらいいな」から始まることがほとんどです。Acoruは札幌を拠点に、北海道の中小企業でその一つひとつを、業務システムや業務データ、AIを使って形にしてきました。
               </p>
             </div>
           </div>
@@ -84,7 +80,7 @@ export default async function AboutPage() {
                 導入事例を見る
               </Button>
               <Button href="/service" className="px-6 tracking-[0.22em]" variant="ghost">
-                事業内容を見る
+                サービスを見る
               </Button>
             </div>
           </div>

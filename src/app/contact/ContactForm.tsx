@@ -169,9 +169,11 @@ export function ContactForm({ osasalRequest = null, knowledgeSlug }: {
           defaultValue={osasalRequest ? "ai-nippo" : ""}
         >
           <option value="">選択してください</option>
-          <option value="data-foundation">業務データ診断について</option>
-          <option value="ai-nippo">業務システム（Osasal）について</option>
-          <option value="dx-design">デジタル顧問について</option>
+          <option value="system-invention">業務の困りごと（仕組みの発明）</option>
+          <option value="product-invention">新しいサービス・事業の構想（事業の発明）</option>
+          <option value="data-foundation">業務データ診断</option>
+          <option value="ai-nippo">Osasal</option>
+          <option value="dx-design">デジタル顧問</option>
           <option value="other">その他</option>
         </select>
       </div>

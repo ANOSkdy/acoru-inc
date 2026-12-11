@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getServiceBySlug } from "./_data";
 import { Button } from "@/components/ui/Button";
-import { pricingNote } from "@/lib/messaging";
+import { ogImage, pricingNote, primaryCta } from "@/lib/messaging";
 import { ORGANIZATION_ID } from "@/lib/structured-data";
 import { getNewsBySlug } from "@/lib/content";
 import { AI_DATABASE_ARTICLE_SLUG, articlePath } from "@/lib/news-editorial";
@@ -15,7 +15,7 @@ export function serviceMetadata(slug: string): Metadata {
   return {
     title,
     description: service.shortDescription,
-    openGraph: { type: "website", url: `/service/${slug}`, title: `${title} | Acoru合同会社`, description: service.shortDescription, siteName: "Acoru合同会社" },
+    openGraph: { type: "website", url: `/service/${slug}`, title: `${title} | Acoru合同会社`, description: service.shortDescription, siteName: "Acoru合同会社", images: [ogImage] },
     alternates: { canonical: `/service/${slug}` },
   };
 }
@@ -213,7 +213,7 @@ export async function ServiceDetail({ slug }: Props) {
           <p className="text-xs leading-6 text-slate-500">{pricingNote}</p>
           <div className="flex flex-wrap gap-3">
             {service.related && <Button href={service.related.href} variant="ghost">{service.related.label}</Button>}
-            <Button href="/contact">相談する</Button>
+            <Button href={primaryCta.href}>{primaryCta.label}</Button>
           </div>
         </div>
       </section>

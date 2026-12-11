@@ -18,8 +18,10 @@ function load(file, imports = {}) {
 const urls = load("src/lib/case-urls.ts");
 const { caseStructuredData } = load("src/lib/case-structured-data.ts", { "@/lib/case-urls": urls });
 const editorial = load("src/lib/news-editorial.ts");
+const messaging = load("src/lib/messaging.ts");
 const { siteGraph, caseGraph, newsGraph, serializeGraph, ORGANIZATION_ID } = load("src/lib/structured-data.ts", {
   "@/lib/case-urls": urls,
+  "@/lib/messaging": messaging,
   "@/lib/news-editorial": editorial,
 });
 const parse = graph => JSON.parse(serializeGraph(graph))["@graph"];
@@ -95,4 +97,11 @@ test("JSON-LD safely round-trips CMS text that could close a script tag", () => 
   const article = JSON.parse(serialized)["@graph"][0];
   assert.equal(article.headline, title);
   assert.ok(!("datePublished" in article));
+});
+
+test("the organization carries the brand copy as its slogan", () => {
+  const [organization, , service] = parse(siteGraph());
+  assert.equal(organization.slogan, messaging.brandMessage);
+  assert.match(organization.description, /こんなことができたらいいな/);
+  assert.equal(service.url, "https://acoru.jp/service");
 });

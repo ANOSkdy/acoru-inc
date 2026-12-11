@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCases, getCaseBySlug } from "@/lib/content";
 import { caseUrl } from "@/lib/case-urls";
+import { ogImage } from "@/lib/messaging";
 
 // ★ Next.js 16 では params は Promise で渡ってくる
 type Props = {
@@ -22,11 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getCaseBySlug(slug);
   if (!c) notFound();
   const title = `${c.title} | Acoru合同会社`;
-  const description = c.summary || `${c.title}。Acoruの業務基盤づくりの支援実績をご紹介します。`;
+  const description = c.summary || `${c.title}。現場の「できたらいいな」が形になった、Acoruの導入事例です。`;
   const url = caseUrl(c.slug);
   const images = c.heroImageUrl
     ? [{ url: c.heroImageUrl, alt: c.heroImageAlt || c.title }]
-    : undefined;
+    : [ogImage];
   return {
     title: { absolute: title },
     description,

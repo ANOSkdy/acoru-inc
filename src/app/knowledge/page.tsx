@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { getArticlesForSection } from "@/lib/content";
 import { knowledgeTopic } from "@/lib/news-editorial";
+import { ogImage } from "@/lib/messaging";
 import { StoryCard } from "./StoryCard";
 
 const description = "北海道の中小企業に向けて、業務システムの外注・納品確認、AI開発、現場での運用について、Acoruの実務で使う判断基準を紹介します。";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "Acoru Knowledge",
   description,
   alternates: { canonical: "/knowledge" },
-  openGraph: { type: "website", title: "Acoru Knowledge", description, url: "/knowledge" },
+  openGraph: { type: "website", title: "Acoru Knowledge", description, url: "/knowledge", images: [ogImage] },
 };
 
 export default async function KnowledgePage({ searchParams }: {
@@ -36,7 +37,7 @@ export default async function KnowledgePage({ searchParams }: {
             <h1 lang="en">Acoru Knowledge</h1>
           </div>
           <div className="knowledge-masthead-lead">
-            <p>Acoruの実務で使う、業務システムの判断基準。</p>
+            <p>「できたらいいな」を形にするために、Acoruが実務で使う判断基準。</p>
             <p>{description}</p>
           </div>
         </Container>

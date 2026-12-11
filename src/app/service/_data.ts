@@ -2,6 +2,8 @@ import { servicePlans } from "@/lib/messaging";
 
 export type Service = {
   slug: string;
+  // 事業の2軸と継続支援のどこに属するか（/service の見出しと対応）。
+  axis: "system" | "nurture";
   price: string;
   priceLabel: string;
   related?: { href: string; label: string };
@@ -30,11 +32,12 @@ const plan = (name: (typeof servicePlans)[number]["name"]) => {
 export const services: Service[] = [
   {
     slug: "data-foundation",
+    axis: "system",
     ...plan("業務データ診断"),
     name: "業務データ診断",
-    category: "現状把握・改善の進め方",
+    category: "仕組みの発明。｜現状把握・改善の進め方",
     shortDescription:
-      "紙・Excel・日報と担当者の手作業を洗い出し、どこに時間がかかり、何から整えれば数字が早く見えるかを整理します。",
+      "「月末を待たずに数字が見えたら」。その実現に向けて、紙・Excel・日報と担当者の手作業を洗い出し、何から整えるかを整理します。",
     overview:
       "業務データ診断は、現場の記録が経営の数字になるまでの流れを洗い出し、手作業が集中している箇所と、整える順番を明らかにする単発の支援です。",
     fitFor:
@@ -75,9 +78,9 @@ export const services: Service[] = [
     ],
     faq: [
       {
-        question: "紙をやめる必要はありますか？",
+        question: "紙のままでも相談できますか？",
         answer:
-          "いいえ。現場の事情で紙が必要な会社もあります。紙を残したまま、その先の転記や集計をなくす方法から考えます。",
+          "はい。現場の事情で紙が必要な会社もあります。紙を残したまま、その先の転記や集計をなくす方法から考えます。",
       },
       {
         question: "診断のあと、必ず月額契約が必要ですか？",
@@ -94,12 +97,13 @@ export const services: Service[] = [
   },
   {
     slug: "rfid-ai-nippo",
+    axis: "system",
     ...plan("業務システム"),
     name: "業務システム（Osasal）",
-    category: "日報・勤怠の記録と集計",
+    category: "仕組みの発明。｜日報・勤怠の記録と集計",
     related: { href: "/osasal", label: "Osasal（AI日報）の製品ページを見る" },
     shortDescription:
-      "スマホをかざして日報・勤怠を記録するOsasal（AI日報）を基本に、現場の記録をそのまま集計と経営の数字につなげます。",
+      "スマホをかざすだけで、日報が完成する。Osasal（AI日報）を基本に、現場の記録をそのまま集計と経営の数字につなげます。",
     overview:
       "業務システムは、現場の記録を入力の段階からデータとして残し、転記や集計の手作業をなくす月額のサービスです。基本プランのOsasal（AI日報）では、NFCタグにスマホをかざして出勤・作業開始・現場到着などを記録します。",
     fitFor:
@@ -129,13 +133,14 @@ export const services: Service[] = [
   },
   {
     slug: "genba-dx-design",
+    axis: "nurture",
     ...plan("デジタル顧問"),
     name: "デジタル顧問",
-    category: "業務改善の伴走（システムなし）",
+    category: "発明を、育てる。｜業務改善の伴走（システムなし）",
     shortDescription:
-      "システムを入れずに、社外の相談役として業務とツールの見直しを月額で伴走します。前に入れた仕組みが合わなかった会社さまにも。",
+      "生まれた仕組みを、使い続けられる形に育てる。社外の相談役として、業務とツールの見直しを月額で伴走します。前に入れた仕組みが合わなかった会社さまにも。",
     overview:
-      "デジタル顧問は、外部の情報システム担当のように、業務の流れや既存のツール・Excelを見直し、現場・事務・経営が使い続けられる運用へ整えていく月額のサービスです。",
+      "デジタル顧問は、外部の情報システム担当のように、業務の流れや既存のツール・Excelを見直し、現場・事務・経営が使い続けられる運用へ育てていく月額のサービスです。新しく入れた仕組みの定着や、次の「できたらいいな」の相談相手にもなります。",
     fitFor:
       "ツールを導入したが使われなくなった会社さま、現場と管理側の認識差が大きい組織、何から整えるか迷っている経営層に適しています。",
     approach: [

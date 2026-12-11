@@ -10,7 +10,7 @@ import { Container } from "@/components/ui/Container";
 
 const navItems = [
   { href: "/about", label: "Acoruについて" },
-  { href: "/service", label: "事業内容" },
+  { href: "/service", label: "サービス" },
   { href: "/cases", label: "導入事例" },
   { href: "/knowledge", label: "Acoru Knowledge" },
   { href: "/news", label: "お知らせ" },

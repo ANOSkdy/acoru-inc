@@ -1,0 +1,95 @@
+/* 発明ヒーロー：#534491 と白だけで構成する（詳細設計書「表現ルール」）。
+   既定は静止表示。JSが動きを確認したら data-scroll-motion="true" でスクロール演出に切り替える。 */
+.inv-hero {
+  --inv-bg: #534491;
+  --inv-fg: #F8F7FB;
+  --inv-soft: #DCD8EE;
+  --inv-card: #FDFCFF;
+  --inv-ink: #231E3A;
+  --inv-ink-soft: #4A4760;
+  position: relative;
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  font-family: var(--font-hero-body), "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.inv-hero h1, .inv-hero h2, .inv-hero h3 {
+  font-family: var(--font-hero-display), "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-weight: 900;
+  letter-spacing: .01em;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+.inv-hero a:focus-visible { outline: 2px solid var(--inv-fg); outline-offset: 3px; border-radius: 8px; }
+.inv-hero .inv-case:focus-visible { outline-offset: 4px; }
+
+.inv-stage { position: relative; }
+.inv-screen { position: relative; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
+.inv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.inv-static {
+  display: none; position: absolute; object-fit: contain; object-position: center bottom;
+  top: calc(var(--acoru-header-height) + 24px); bottom: 40px; right: clamp(16px, 4vw, 64px); width: calc(100% - min(46vw, 560px) - clamp(16px, 6vw, 96px) - 64px); height: auto;
+}
+.inv-hero[data-scroll-motion="false"] .inv-static { display: block; }
+.inv-hero:not([data-scroll-motion="true"]) .inv-canvas { display: none; }
+@media (prefers-reduced-motion: reduce) { .inv-static { display: block; } .inv-btn { transition: none; } }
+
+.inv-copy {
+  position: absolute; z-index: 2; left: clamp(16px, 6vw, 96px); top: 50%;
+  width: min(46vw, 560px); transform: translateY(-50%); margin-top: calc(var(--acoru-header-height) / 2);
+}
+.inv-eyebrow { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .08em; color: var(--inv-soft); }
+.inv-copy h1 { margin: .4em 0 .5em; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.3; }
+.inv-copy > p:not(.inv-eyebrow) { margin: 0; max-width: 32em; color: var(--inv-soft); }
+.inv-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.inv-btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: min(100%, 320px); min-height: 48px; padding: 0 28px; border-radius: 999px;
+  background: var(--inv-fg); color: var(--inv-bg); font-size: 14px; font-weight: 700; text-decoration: none;
+  transition: transform .2s;
+}
+.inv-btn:hover { transform: translateY(-1px); }
+
+.inv-cases {
+  position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 3vh, 32px);
+  padding: 48px clamp(16px, 6vw, 96px) 96px;
+}
+.inv-cases-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; }
+.inv-cases-head h2 { margin: .3em 0 0; font-size: clamp(22px, 2.8vw, 38px); line-height: 1.3; }
+.inv-more { color: var(--inv-fg); font-size: 13px; font-weight: 500; text-decoration: none; }
+.inv-more:hover { text-decoration: underline; }
+.inv-case-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin: 0; padding: 0; list-style: none; }
+.inv-case-list > li { display: flex; }
+.inv-case {
+  display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: clamp(180px, 30vh, 260px); padding: 24px;
+  border-radius: 16px; background: var(--inv-card); color: var(--inv-ink); text-decoration: none;
+}
+.inv-case-tag { align-self: flex-start; padding: 2px 12px; border-radius: 999px; background: var(--inv-bg); color: var(--inv-fg); font-size: 12px; font-weight: 600; }
+.inv-case-company { color: var(--inv-ink-soft); font-size: 13px; font-weight: 600; line-height: 1.5; }
+.inv-case h3 { flex: 1; margin: 0; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.45; }
+.inv-case-more { color: var(--inv-bg); font-size: 13px; font-weight: 600; }
+.inv-case:hover .inv-case-more { text-decoration: underline; }
+
+/* スクロール演出：区間250vh、ステージ100vhを固定。事例はステージ上の同じ位置に重ねる。 */
+.inv-hero[data-scroll-motion="true"] { height: 250vh; }
+.inv-hero[data-scroll-motion="true"] .inv-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
+.inv-hero[data-scroll-motion="true"] .inv-screen { position: absolute; inset: 0; height: auto; min-height: 0; }
+.inv-hero[data-scroll-motion="true"] .inv-cases { position: absolute; inset: 0; padding: calc(var(--acoru-header-height) + 24px) clamp(16px, 6vw, 96px) 40px; }
+.inv-hero[data-scroll-motion="true"] .inv-cases-head,
+.inv-hero[data-scroll-motion="true"] [data-case-card] { opacity: 0; }
+
+@media (max-width: 760px) {
+  .inv-copy { top: auto; right: 16px; bottom: 40px; left: 16px; width: auto; transform: none; margin: 0; }
+  .inv-copy h1 { font-size: clamp(24px, 7vw, 32px); }
+  .inv-copy > p:not(.inv-eyebrow) { font-size: 14px; }
+  .inv-ctas { margin-top: 18px; }
+  .inv-btn { min-height: 44px; }
+  .inv-static { top: calc(var(--acoru-header-height) + 12px); right: 12px; bottom: auto; left: 12px; width: auto; height: 38svh; }
+  .inv-cases { gap: 12px; }
+  .inv-hero[data-scroll-motion="true"] .inv-cases { justify-content: flex-start; padding: calc(var(--acoru-header-height) + 16px) 16px 16px; }
+  .inv-case-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .inv-case { gap: 4px; min-height: 0; padding: 14px 16px; }
+  .inv-case-company { font-size: 12px; }
+  .inv-case h3 { font-size: 16px; }
+}

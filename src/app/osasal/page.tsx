@@ -60,7 +60,7 @@ export default function OsasalPage() {
           <nav className="osasal-breadcrumb" aria-label="パンくずリスト"><Link href="/">ホーム</Link><span aria-hidden="true">/</span><span aria-current="page">Osasal</span></nav>
           <p className="osasal-eyebrow">北海道・札幌発の現場記録システム</p>
           <h1 id="osasal-title"><span className="osasal-wordmark">Osasal<span>オササル</span></span><span className="osasal-catch">かざすだけで、<br />日報・勤怠。</span></h1>
-          <p className="osasal-hero-description">スマホをタグにかざして記録。<br />札幌のAcoruが定着まで伴走します。</p>
+          <p className="osasal-hero-description">スマホをかざすだけで、日報が完成する。<br />札幌のAcoruが定着まで伴走します。</p>
           <div className="osasal-actions"><Cta request>資料をもらう</Cta><Cta secondary>問い合わせる</Cta></div>
           <div className="osasal-hero-price"><span>初期実装 <strong>35万円</strong></span><span>月額 <strong>7万円〜</strong></span><span>（税抜）</span><a href="#pricing">料金の目安を見る <span aria-hidden="true">↓</span></a></div>
         </div>
