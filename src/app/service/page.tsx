@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { ServiceHero } from "@/components/service/ServiceHero";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -65,31 +66,12 @@ export default function ServicePage() {
 
   return (
     <>
-      <Section className="pt-10 md:pt-12">
+      <Section className="pt-8 md:pt-12">
         <Container>
-          <div className="space-y-6">
-            <div className="max-w-4xl space-y-4">
-              <p className="text-[12px] font-semibold tracking-[0.26em] text-slate-500">サービス・料金</p>
-              <h1 className="flex flex-col text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:flex-row sm:gap-x-[1em] sm:text-3xl">
-                <span>{systemAxis.title}</span>
-                <span>{productAxis.title}</span>
-              </h1>
-              <p className="max-w-3xl text-sm leading-7 text-slate-700 sm:text-base">
-                日々の業務の困りごとも、新しい事業の構想も。まず話を聞かせてください。業務システムや業務データ基盤、AIは、その「できたらいいな」を実現するための手段として選びます。紙やExcelのままでも始められます。
-              </p>
-            </div>
-
-            <div className="relative h-56 overflow-hidden rounded-3xl md:h-72 lg:h-80">
-              <Image
-                src="/service-dx-design.jpg"
-                alt="Acoruのサービスのイメージ"
-                fill
-                priority
-                sizes="(min-width: 1024px) 960px, (min-width: 768px) 100vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+          <ServiceHero
+            titles={[systemAxis.title, productAxis.title]}
+            lead="日々の業務の困りごとも、新しい事業の構想も。まず話を聞かせてください。業務システムや業務データ基盤、AIは、その「できたらいいな」を実現するための手段として選びます。紙やExcelのままでも始められます。"
+          />
         </Container>
       </Section>
 

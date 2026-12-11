@@ -5,7 +5,16 @@ import { Container } from "@/components/ui/Container";
 import { getArticlesForSection } from "@/lib/content";
 import { knowledgeTopic } from "@/lib/news-editorial";
 import { ogImage } from "@/lib/messaging";
+import { acoruMarkPaths } from "@/components/brand/acoru-mark";
 import { StoryCard } from "./StoryCard";
+
+function KnowledgeMark({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 500 500" aria-hidden="true">
+      {Object.values(acoruMarkPaths).map((d) => <path key={d} d={d} />)}
+    </svg>
+  );
+}
 
 const description = "北海道の中小企業に向けて、業務システムの外注・納品確認、AI開発、現場での運用について、Acoruの実務で使う判断基準を紹介します。";
 
@@ -31,13 +40,26 @@ export default async function KnowledgePage({ searchParams }: {
   return (
     <div className="pb-20">
       <header className="knowledge-masthead" data-motion-hero="">
+        <div className="kmh-rules" aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5].map((i) => <span key={i} style={{ animationDelay: `${i * 0.07}s` }} />)}
+        </div>
         <Container>
+          <div className="kmh-cards" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="kmh-card" style={{ animationDelay: `${0.7 + i * 0.22}s` }}>
+                {i === 2 && <KnowledgeMark className="kmh-card-mark" />}
+                {[0.9, 0.72, 0.84, 0.5].map((width, line) => (
+                  <span key={line} style={{ width: `${width * 100}%`, animationDelay: `${1.05 + i * 0.22 + line * 0.08}s` }} />
+                ))}
+              </div>
+            ))}
+          </div>
           <div className="knowledge-masthead-title">
-            <Image src="/brand/acoru-mark-white.png" alt="" width={135} height={120} priority />
-            <h1 lang="en">Acoru Knowledge</h1>
+            <KnowledgeMark className="kmh-mark" />
+            <h1 lang="en"><span className="kmh-word">Acoru</span> <span className="kmh-word">Knowledge</span></h1>
           </div>
           <div className="knowledge-masthead-lead">
-            <p>「できたらいいな」を形にするために、Acoruが実務で使う判断基準。</p>
+            <p><span className="kmh-marker">「できたらいいな」を形にするために、Acoruが実務で使う判断基準。</span></p>
             <p>{description}</p>
           </div>
         </Container>
