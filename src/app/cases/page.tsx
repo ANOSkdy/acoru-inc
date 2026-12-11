@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { getCases } from "@/lib/content";
 import { SUGIMURA_CASE_SLUG } from "@/lib/case-urls";
-import { sugimuraEvidence } from "@/lib/messaging";
+import { caseHeadline, caseHighlights, pageMetadata, primaryCta, sugimuraEvidence } from "@/lib/messaging";
 import { broadcastProgramLabel, broadcastVerb, osasal } from "@/lib/osasal";
 import { sugimuraCase } from "@/lib/sugimura-case";
 
@@ -21,11 +21,7 @@ const featuredStats = [
 export const runtime = "nodejs";
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
-  title: "北海道の業務基盤づくり・データ活用の支援実績",
-  description: "Acoru合同会社の支援実績。JR北海道向け業務システム刷新・情報セキュリティ教材整備から、北海道の企業の業務データ基盤化、AI日報、業務自動化までご紹介します。",
-  alternates: { canonical: "https://acoru.jp/cases" },
-};
+export const metadata: Metadata = pageMetadata("cases", "https://acoru.jp/cases");
 
 export default async function CasesPage() {
   const cases = await getCases();
@@ -38,10 +34,10 @@ export default async function CasesPage() {
           <div className="space-y-3">
             <p className="text-[12px] font-semibold tracking-[0.26em] text-slate-500">導入事例</p>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-              現場と経営がつながった、Acoruの実績。
+              「できたらいいな」が、形になった現場
             </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              JR北海道向けの業務システム刷新や教材整備、北海道の建設・運送現場でのAI日報、業務データ基盤化など、Acoruが参画・支援したプロジェクトをご紹介します。課題と担当業務、取り組みの意義をお伝えします。
+              現場の「できたらいいな」が、形になった記録です。北海道の建設・運送現場のAI日報から、JR北海道向けの業務システム刷新まで、Acoruが参画・支援したプロジェクトを「課題」と「実現したこと」からご紹介します。
             </p>
           </div>
 
@@ -60,7 +56,7 @@ export default async function CasesPage() {
               )}
               <div className="space-y-5 p-6 sm:p-8">
                 <p className="text-[11px] font-semibold tracking-[0.2em] text-white/70">注目の事例｜{featured.industry || "建設業"}｜{featured.clientName}</p>
-                <h2 id="featured-case" className="text-xl font-semibold leading-snug sm:text-2xl">紙の日報と月末の集計を、<br className="hidden sm:inline" />スマホをかざす記録に。</h2>
+                <h2 id="featured-case" className="text-xl font-semibold leading-snug sm:text-2xl">スマホをかざすだけで、<br className="hidden sm:inline" />日報が完成する</h2>
                 <dl className="grid grid-cols-3 gap-4">
                   {featuredStats.map((stat) => (
                     <div key={stat.label} className="flex flex-col-reverse">
@@ -104,8 +100,10 @@ export default async function CasesPage() {
                     {c.clientName && <span className="text-[11px] text-slate-500">{c.clientName}</span>}
                     {c.publishedAt && <span className="text-[11px] text-slate-400">{c.publishedAt}</span>}
                   </div>
-                  <h2 className="text-base font-semibold text-slate-900 sm:text-lg">{c.title}</h2>
-                  {c.summary && <p className="text-sm leading-relaxed text-slate-600">{c.summary}</p>}
+                  <h2 className="text-base font-semibold text-slate-900 sm:text-lg">{caseHeadline(c.slug, c.title)}</h2>
+                  {caseHighlights[c.slug] ? (
+                    <p className="text-sm leading-relaxed text-slate-600"><span className="font-semibold text-slate-700">課題：</span>{caseHighlights[c.slug].challenge}</p>
+                  ) : c.summary && <p className="text-sm leading-relaxed text-slate-600">{c.summary}</p>}
                 </div>
                 <span className="text-[11px] font-semibold tracking-[0.18em] text-slate-600 md:ml-4">詳細を見る →</span>
               </Link>
@@ -115,10 +113,10 @@ export default async function CasesPage() {
           <div className="flex flex-col gap-5 rounded-[28px] bg-[#534491] p-6 text-white sm:p-8 md:flex-row md:items-center md:justify-between">
             <div className="space-y-2">
               <h2 className="text-lg font-semibold sm:text-xl">近い事例はありましたか</h2>
-              <p className="text-sm leading-7 text-white/75">業務データ診断（15万円・税抜）で、今の記録と集計の流れを洗い出し、改善の進め方をご提案します。</p>
+              <p className="text-sm leading-7 text-white/75">まだアイデアの段階でも、ご相談ください。業務の困りごとなら、業務データ診断（15万円・税抜）で今の記録と集計の流れを洗い出し、進め方をご提案することもできます。</p>
             </div>
-            <Link href="/contact" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-[#534491] transition hover:-translate-y-0.5">
-              業務データ診断を相談する
+            <Link href={primaryCta.href} className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-[#534491] transition hover:-translate-y-0.5">
+              {primaryCta.label}
             </Link>
           </div>
         </div>

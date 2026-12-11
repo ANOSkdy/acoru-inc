@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { RichText } from "@/components/common/RichText";
 import { getCaseBySlug } from "@/lib/content";
 import { SUGIMURA_CASE_SLUG } from "@/lib/case-urls";
+import { caseHighlights, primaryCta } from "@/lib/messaging";
 import { SugimuraEstimateNote, SugimuraEvidenceSections, SugimuraOverviewSection, SugimuraRoleSection } from "./SugimuraCaseSections";
 
 type Props = {
@@ -21,6 +22,7 @@ export async function CaseDetail({ slug }: Props) {
   }
 
   const isSugimura = c.slug === SUGIMURA_CASE_SLUG;
+  const highlight = caseHighlights[c.slug];
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-10 md:px-6 md:pt-12">
@@ -62,6 +64,20 @@ export async function CaseDetail({ slug }: Props) {
             ← 事例一覧へ戻る
           </Link>
         </div>
+
+        {/* 課題→実現したこと（本文はそのまま残す） */}
+        {highlight && (
+          <dl className="grid gap-3 md:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 px-4 py-3 md:px-5 md:py-4">
+              <dt className="text-xs font-semibold tracking-[0.18em] text-slate-500">課題</dt>
+              <dd className="mt-1 text-[14px] leading-relaxed text-slate-800 md:text-[15px]">{highlight.challenge}</dd>
+            </div>
+            <div className="rounded-2xl bg-[#534491] px-4 py-3 text-white md:px-5 md:py-4">
+              <dt className="text-xs font-semibold tracking-[0.18em] text-white/75">実現したこと</dt>
+              <dd className="mt-1 text-[15px] font-semibold leading-relaxed md:text-base">{highlight.achieved}</dd>
+            </div>
+          </dl>
+        )}
 
         {/* 概要 */}
         {c.summary && (
@@ -106,11 +122,11 @@ export async function CaseDetail({ slug }: Props) {
           </>
         )}
         <section className="rounded-2xl bg-slate-50 p-5">
-          <h2 className="text-base font-semibold text-slate-900">業務データ整理・業務基盤づくりのご相談</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">業務要望やデータの整理から、システム設計、現場での運用定着まで。御社の課題や体制に合わせた進め方をご相談いただけます。</p>
+          <h2 className="text-base font-semibold text-slate-900">御社の「できたらいいな」も、お聞かせください</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">日々の業務の困りごとから、新しいサービスの構想まで。まだアイデアの段階でも、御社の体制に合わせた進め方をご相談いただけます。</p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
-            <Link href="/service" className="underline underline-offset-4">Acoruの支援サービスを見る</Link>
-            <Link href="/contact" className="underline underline-offset-4">業務データの整理について相談する</Link>
+            <Link href="/service" className="underline underline-offset-4">Acoruのサービスを見る</Link>
+            <Link href={primaryCta.href} className="underline underline-offset-4">{primaryCta.label}</Link>
           </div>
         </section>
       </section>

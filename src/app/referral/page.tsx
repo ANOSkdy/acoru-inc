@@ -4,14 +4,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { entryQuestions, pricingNote, servicePlans } from "@/lib/messaging";
+import { brandMessage, ogImage, pricingNote, primaryCta, referralSignals, servicePlans } from "@/lib/messaging";
 
 const description = "Acoruのお客様の多くは、経営者の方や取引先様からのご紹介です。このページのURLをそのままお送りいただければ、Acoruのことが伝わるようにまとめています。";
 
 export const metadata: Metadata = {
   title: "ご紹介いただく方へ",
   description,
-  openGraph: { type: "website", url: "/referral", title: "ご紹介いただく方へ | Acoru合同会社", description, siteName: "Acoru合同会社" },
+  openGraph: { type: "website", url: "/referral", title: "ご紹介いただく方へ | Acoru合同会社", description, siteName: "Acoru合同会社", images: [ogImage] },
   alternates: { canonical: "/referral" },
 };
 
@@ -43,16 +43,17 @@ export default function ReferralPage() {
             <section aria-labelledby="referral-fit" className={cardClass}>
               <h2 id="referral-fit" className={headingClass}>こんな会社をご紹介ください</h2>
               <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-700 sm:text-base">
-                {entryQuestions.map((item) => (
-                  <li key={item.type} className="flex gap-3"><span aria-hidden="true" className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#534491]" />{item.referral}</li>
+                {referralSignals.map((item) => (
+                  <li key={item} className="flex gap-3"><span aria-hidden="true" className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#534491]" />{item}</li>
                 ))}
               </ul>
             </section>
 
             <section aria-labelledby="referral-what" className={cardClass}>
               <h2 id="referral-what" className={headingClass}>Acoruがすること</h2>
-              <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-                紙やExcel、担当者の手作業に散らばった記録を、そのまま経営の数字として使える仕組みに整えます。紙を残したままでも対応できます。現場で使い続けられるところまで伴走します。
+              <p className="mt-4 text-sm font-semibold leading-7 text-[#534491] sm:text-base">{brandMessage}</p>
+              <p className="mt-2 text-sm leading-7 text-slate-700 sm:text-base">
+                日々の仕事の困りごとから、新しいサービスや事業の構想まで、「こんなことができたらいいな」を業務システムやAIで形にします。紙やExcelに散らばった記録を、そのまま経営の数字として使える仕組みに整えることもできます。現場で使い続けられるところまで伴走します。
               </p>
             </section>
 
@@ -89,7 +90,7 @@ export default function ReferralPage() {
             </section>
 
             <div>
-              <Button href="/contact">お問い合わせはこちら</Button>
+              <Button href={primaryCta.href}>{primaryCta.label}</Button>
             </div>
           </div>
         </Container>

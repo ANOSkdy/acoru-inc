@@ -40,6 +40,7 @@ function aboutPage(content) {
   return load("src/app/about/page.tsx", {
     "next/link": { default: link },
     "next/image": { default: () => null },
+    "@/components/about/MissionProjection": load("src/components/about/MissionProjection.tsx", { "./mission-projection.css": {} }),
     "@/components/ui/Button": { Button: link },
     "@/components/ui/Container": { Container: wrapper },
     "@/components/ui/Section": { Section: wrapper },
@@ -61,12 +62,15 @@ test("legacy CMS positioning cannot return through company information", async (
   const company = await content.getCompanyProfile();
   assert.equal(company.mission, companyPositioning.mission);
   assert.equal(company.tagline, companyPositioning.tagline);
-  assert.equal(company.vision, companyPositioning.vision);
+  assert.equal(company.vision, undefined, "the vision is no longer published");
 
   const html = renderToStaticMarkup(await aboutPage(content)());
-  assert.doesNotMatch(html, /DX|旧ビジョン/);
-  assert.equal(html.split(companyPositioning.mission).length - 1, 1);
-  assert.equal(html.split(companyPositioning.vision).length - 1, 1);
+  assert.doesNotMatch(html, /DX|旧ビジョン|VISION/);
+  // The mission is projected once, clause by clause, with the logo and no hero image.
+  const mission = html.match(/<p class="mp-text">(.*?)<\/p>/)[1].replace(/<[^>]+>/g, "");
+  assert.equal(mission, companyPositioning.mission);
+  assert.ok(html.indexOf('class="mp-mark"') < html.indexOf('class="mp-text"'));
+  assert.doesNotMatch(html, /acoru-wide-logo/);
   assert.ok(html.includes(companyPositioning.tagline));
   for (const value of [company.name, company.ceo, company.address, company.established]) {
     assert.ok(html.includes(value));
@@ -83,7 +87,7 @@ test("a pre-deployment cached snapshot cannot restore legacy positioning", async
   const company = await content.getCompanyProfile();
   assert.equal(company.mission, companyPositioning.mission);
   assert.equal(company.tagline, companyPositioning.tagline);
-  assert.equal(company.vision, companyPositioning.vision);
+  assert.equal(company.vision, undefined);
   assert.equal(company.name, snapshot.company.name);
   assert.equal(snapshot.company.mission, "旧DXミッション");
   const html = renderToStaticMarkup(await aboutPage(content)());

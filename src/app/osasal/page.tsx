@@ -59,8 +59,8 @@ export default function OsasalPage() {
         <div className="osasal-hero-copy">
           <nav className="osasal-breadcrumb" aria-label="パンくずリスト"><Link href="/">ホーム</Link><span aria-hidden="true">/</span><span aria-current="page">Osasal</span></nav>
           <p className="osasal-eyebrow">北海道・札幌発の現場記録システム</p>
-          <h1 id="osasal-title"><span className="osasal-wordmark">Osasal<span>オササル</span></span><span className="osasal-catch">かざすだけで、<br />日報・勤怠。</span></h1>
-          <p className="osasal-hero-description">スマホをタグにかざして記録。<br />札幌のAcoruが定着まで伴走します。</p>
+          <h1 id="osasal-title"><span className="osasal-wordmark">Osasal<span>オササル</span></span><span className="osasal-catch">かざすだけで、<br />日報・勤怠</span></h1>
+          <p className="osasal-hero-description">スマホをかざすだけで、日報が完成する。<br />札幌のAcoruが定着まで伴走します。</p>
           <div className="osasal-actions"><Cta request>資料をもらう</Cta><Cta secondary>問い合わせる</Cta></div>
           <div className="osasal-hero-price"><span>初期実装 <strong>35万円</strong></span><span>月額 <strong>7万円〜</strong></span><span>（税抜）</span><a href="#pricing">料金の目安を見る <span aria-hidden="true">↓</span></a></div>
         </div>
@@ -73,7 +73,7 @@ export default function OsasalPage() {
 
       <nav className="osasal-section-nav" aria-label="製品ページ内のナビゲーション"><div className="osasal-shell"><a href="#about-product">Osasalとは</a><a href="#features">できること</a><a href="#case">導入事例</a><a href="#pricing">料金</a><a href="#faq">よくある質問</a></div></nav>
 
-      <section className="osasal-section osasal-shell" aria-labelledby="broadcast-title">
+      <section id="broadcast" className="osasal-section osasal-shell scroll-mt-24" aria-labelledby="broadcast-title">
         <p className="osasal-eyebrow"><span>01</span>HBCでのご紹介</p>
         <h2 id="broadcast-title">{broadcast.status === "aired" ? "HBCの番組で紹介されました" : "HBCの番組で紹介されます"}</h2>
         <p className="osasal-lead">Osasalは、{broadcast.dateLabel}{broadcast.timeLabel}放送の{broadcastProgramLabel}で{broadcastVerb}。{broadcast.video ? "放送の内容は、HBCニュースの公式YouTubeでご覧いただけます。" : null}</p>

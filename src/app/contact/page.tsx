@@ -5,14 +5,11 @@ import { Section } from "@/components/ui/Section";
 import { ContactForm } from "./ContactForm";
 import { getNewsBySlug } from "@/lib/content";
 import { knowledgeTopic } from "@/lib/news-editorial";
+import { pageMetadata } from "@/lib/messaging";
 
 export const runtime = "nodejs";
 
-export const metadata: Metadata = {
-  title: "お問い合わせ | 業務データ整理のご相談",
-  description:
-    "紙・Excel・日報・現場記録を整理したい、AI活用の前に業務データを整えたい。そんな北海道の中小企業のご相談をAcoruが整理し、進め方をご提案します。",
-};
+export const metadata: Metadata = pageMetadata("contact", "/contact");
 
 export default async function ContactPage({ searchParams }: {
   searchParams: Promise<{ product?: string | string[]; request?: string | string[]; knowledge?: string | string[] }>;
@@ -32,12 +29,17 @@ export default async function ContactPage({ searchParams }: {
           <div className="space-y-3 max-w-3xl">
             <p className="text-[12px] font-semibold tracking-[0.26em] text-slate-500">お問い合わせ</p>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-              業務データの整理について、
-              ご相談ください。
+              アイデアの段階から、
+              ご相談ください
             </h1>
-            <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-              紙・Excel・日報・現場記録が散らばっている。AI活用の前に何を整えるべきか分からない。前に入れた仕組みが現場に合わなかった。そんなお悩みがありましたら、まずは現状をお聞かせください。
-            </p>
+            <div className="space-y-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p>
+                やりたいことが固まっていなくても大丈夫です。日々の業務の困りごとも、新しいサービスや事業の構想も、まずはお聞かせください。紙やExcelのままでも構いません。
+              </p>
+              <p>
+                今の記録と手作業の流れから整理したい場合は、業務データ診断（15万円・税抜）もご案内できます。
+              </p>
+            </div>
           </div>
         </Container>
       </Section>

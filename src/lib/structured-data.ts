@@ -1,5 +1,6 @@
 import type { Case, NewsItem } from "@/lib/content";
 import { caseUrl } from "@/lib/case-urls";
+import { brandMessage } from "@/lib/messaging";
 import { articlePath, knowledgeTopic, newsEditorial } from "@/lib/news-editorial";
 
 export const ORGANIZATION_ID = "https://acoru.jp/#organization";
@@ -29,7 +30,8 @@ export function siteGraph() {
       name: "Acoru合同会社", legalName: "Acoru合同会社", url: "https://acoru.jp",
       alternateName: ["Acoru inc.", "アクル"],
       founder: { "@type": "Person", name: "角谷亮太" },
-      description: "紙・Excel・日報・現場記録を整理し、AIが読める業務データへ変える会社です。",
+      slogan: brandMessage,
+      description: "日々の仕事の困りごとから新しいサービスの構想まで、北海道の中小企業の「こんなことができたらいいな」を、業務システムとAIで形にする札幌の会社です。",
       ...(isAbsoluteUrl(organizationDetails.logo) ? { logo: organizationDetails.logo } : {}),
       ...(!JSON.stringify(organizationDetails.address).includes("【要") ? { address: organizationDetails.address } : {}),
       ...(organizationDetails.sameAs.every(isAbsoluteUrl) ? { sameAs: organizationDetails.sameAs } : {}),
@@ -39,10 +41,10 @@ export function siteGraph() {
       url: "https://acoru.jp/", publisher: { "@id": ORGANIZATION_ID },
     },
     {
-      "@type": "Service", name: "業務データ基盤化支援", url: "https://acoru.jp/",
+      "@type": "Service", name: "業務システム開発・デジタルプロダクト開発", url: "https://acoru.jp/service",
       provider: { "@id": ORGANIZATION_ID },
-      image: "https://acoru.jp/acoru-logo.png", areaServed: "北海道", serviceType: "業務データ基盤化支援",
-      description: "北海道の中小企業向けに、紙・Excel・日報・現場記録をAIが読める業務データへ整え、現場と経営をつなぐ業務基盤づくりを支援します。",
+      image: "https://acoru.jp/acoru-logo.png", areaServed: "北海道", serviceType: "業務システム開発・デジタルプロダクト開発",
+      description: "日々の業務の困りごとを使い続けられる仕組みにする「仕組みの発明」と、企業のアイデアを新しい事業にする「事業の発明」。業務データ基盤やAIを実現の手段に、北海道の中小企業の「できたらいいな」を形にします。",
     },
   ];
 }

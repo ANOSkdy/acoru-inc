@@ -260,7 +260,8 @@ export async function getCases(): Promise<Case[]> {
 
 export async function getCompanyProfile(): Promise<CompanyProfile | null> {
   const company = (await getPublicContent()).company;
-  return company ? { ...company, ...companyPositioning } : null;
+  // The vision is no longer published, so a legacy CMS value must not come back either.
+  return company ? { ...company, ...companyPositioning, vision: undefined } : null;
 }
 
 export async function submitContact(input: {

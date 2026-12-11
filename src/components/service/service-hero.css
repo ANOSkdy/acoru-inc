@@ -1,0 +1,57 @@
+/* サービスのヒーロー「設計図から組み上がる」：#534491 と白だけで構成する。
+   既定値が完成形。アニメーションは開始状態から完成形へ向かう。 */
+.svh {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
+  gap: clamp(20px, 4vw, 48px); padding: clamp(28px, 5vw, 64px); border-radius: 32px;
+  background: #534491; color: #F8F7FB;
+}
+.svh-copy { position: relative; z-index: 1; display: grid; gap: 16px; }
+.svh-label { margin: 0; color: #DCD8EE; font-size: 12px; font-weight: 600; letter-spacing: .26em; animation: svh-fade .6s ease-out .1s both; }
+.svh h1 { margin: 0; font-size: clamp(32px, 4.6vw, 56px); font-weight: 900; line-height: 1.25; letter-spacing: .01em; }
+.svh-line { position: relative; display: block; width: fit-content; animation: svh-wipe .8s cubic-bezier(.6, 0, .2, 1) both; }
+/* 線を引くように見出しが現れ、引いた線が下に残る */
+.svh-line::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: 3px; border-radius: 3px; background: #FFFFFF; opacity: .35;
+  transform-origin: 0 50%; animation: svh-underline .8s cubic-bezier(.6, 0, .2, 1) both; animation-delay: inherit;
+}
+.svh-lead { max-width: 36em; margin: 0; color: #DCD8EE; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.9; animation: svh-fade .8s ease-out 1.1s both; }
+
+.svh-art { width: 100%; max-width: 520px; height: auto; justify-self: center; overflow: visible; }
+.svh-grid line { stroke: #FFFFFF; stroke-opacity: .09; stroke-width: 1; }
+.svh-grid { animation: svh-fade .8s ease-out both; }
+.svh-module {
+  fill: #FFFFFF; stroke: #FFFFFF; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0;
+  transform-box: fill-box; transform-origin: 50% 50%;
+  animation: svh-draw .6s ease-out both, svh-snap .4s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.svh-bar { fill: #FFFFFF; transform-box: fill-box; transform-origin: 50% 100%; animation: svh-grow .55s cubic-bezier(.3, 1.3, .5, 1) both; }
+.svh-trend { fill: none; stroke: #FFFFFF; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: svh-line .7s ease-out 1.65s both; }
+.svh-trend-head { animation-delay: 2.2s; animation-duration: .25s; }
+.svh-link { stroke: #FFFFFF; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: svh-line .35s ease-out 2s both; }
+.svh-caption { fill: #DCD8EE; font-size: 15px; font-weight: 700; letter-spacing: .2em; text-anchor: middle; animation: svh-fade .6s ease-out 2s both; }
+.svh-badge { transform-box: fill-box; transform-origin: 50% 50%; animation: svh-pop .55s cubic-bezier(.3, 1.6, .5, 1) 2.25s both; }
+.svh-ring { fill: none; stroke: #FFFFFF; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; animation: svh-ring 1.1s ease-out 2.6s both; }
+
+@keyframes svh-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes svh-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -4px 0 0); } }
+@keyframes svh-underline { from { transform: scaleX(0); opacity: 1; } 70% { opacity: 1; } to { transform: scaleX(1); opacity: .35; } }
+/* 輪郭を描いてから、はめ込むように塗りつぶす */
+@keyframes svh-draw { from { stroke-dashoffset: 1; fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 0; } }
+@keyframes svh-snap { from { fill-opacity: 0; transform: translateY(-6px) scale(.92); } to { fill-opacity: 1; transform: none; } }
+@keyframes svh-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes svh-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes svh-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes svh-ring { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.8); } }
+
+@media (min-width: 900px) {
+  .svh { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 360px; }
+}
+@media (max-width: 899px) {
+  .svh-art { order: -1; max-width: 400px; }
+}
+@media (max-width: 640px) {
+  .svh { border-radius: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svh *, .svh *::after { animation: none !important; }
+}

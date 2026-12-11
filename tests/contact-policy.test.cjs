@@ -22,10 +22,12 @@ test("company contact details never publish the CMS phone or legacy email", asyn
   const image = () => null;
   const { default: AboutPage } = load("src/app/about/page.tsx", {
     "next/link": { default: link }, "next/image": { default: image },
+    "@/components/about/MissionProjection": { MissionProjection: () => null },
     "@/components/ui/Button": { Button: link },
     "@/components/ui/Container": { Container: wrapper },
     "@/components/ui/Section": { Section: wrapper },
     "@/lib/company-positioning": load("src/lib/company-positioning.ts", {}),
+    "@/lib/messaging": load("src/lib/messaging.ts", {}),
     "@/lib/content": { getCompanyProfile: async () => ({ name: "Acoru合同会社", phone: "090-0000-0000", email: "legacy@example.com" }) },
   });
   const html = renderToStaticMarkup(await AboutPage());
@@ -75,4 +77,16 @@ test("referrer names are kept at the top of the stored message", async () => {
   assert.equal(saved[1].message, "Test inquiry");
   assert.equal((await POST(request({ ...body, referrerName: "x".repeat(201) }))).status, 400);
   assert.equal(saved.length, 2);
+});
+
+test("the contact form offers the six inquiry types and marks the type as optional", () => {
+  const { ContactForm } = load("src/app/contact/ContactForm.tsx", {
+    "@/components/ui/Button": { Button: ({ children }) => React.createElement("button", null, children) },
+  });
+  const html = renderToStaticMarkup(React.createElement(ContactForm));
+  const select = html.match(/<select[^>]*name="category"[\s\S]*?<\/select>/)[0];
+  const labels = [...select.matchAll(/<option value="([^"]+)"[^>]*>([^<]+)<\/option>/g)].map((match) => match[2]);
+  assert.deepEqual(labels, ["業務の困りごと（仕組みの発明）", "新しいサービス・事業の構想（事業の発明）", "業務データ診断", "Osasal", "デジタル顧問", "その他"]);
+  assert.ok(html.includes("お問い合わせの種別（任意）"));
+  assert.ok(!/<select[^>]*required/.test(select));
 });

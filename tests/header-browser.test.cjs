@@ -80,17 +80,16 @@ test("headers match across routes and input modes; CSS motion preserves layout",
       await page.goto(base + "/", { waitUntil: "load" });
       await page.waitForFunction(() => document.querySelector("[data-motion-hero]").dataset.scrollMotion === "true");
       const heroState = () => page.locator("[data-motion-hero]").evaluate(el => ({
-        logo: el.querySelector("[data-logo]").getAttribute("transform"),
-        mask: el.querySelector("[data-hole]").getAttribute("transform"),
-        cases: el.querySelector(".acoru-b-reveal").getAttribute("aria-hidden"),
+        copy: el.querySelector(".inv-copy").getAttribute("aria-hidden"),
+        cases: el.querySelector(".inv-cases").getAttribute("aria-hidden"),
       }));
+      await page.waitForTimeout(300);
       const intro = await heroState();
-      await page.locator("[data-motion-hero]").evaluate(el => window.scrollTo(0, el.offsetTop + (el.offsetHeight - el.querySelector(".acoru-b-stage").offsetHeight) * 0.65));
-      await page.waitForTimeout(1400);
+      assert.deepEqual(intro, { copy: "false", cases: "true" });
+      await page.locator("[data-motion-hero]").evaluate(el => window.scrollTo(0, el.offsetTop + (el.offsetHeight - el.querySelector(".inv-stage").offsetHeight)));
+      await page.waitForTimeout(600);
       const chapter = await heroState();
-      assert.notEqual(chapter.logo, intro.logo, "hero scroll motion remains active");
-      assert.equal(chapter.logo, chapter.mask, "hero logo and mask retain the same transform");
-      assert.equal(chapter.cases, "false");
+      assert.deepEqual(chapter, { copy: "true", cases: "false" }, "hero hands over to the case cards");
       assert.equal((await data(page)).header.height, 78);
       if (output) await page.screenshot({ path: path.join(output, `hero-scroll-${width}.png`) });
       await context.close();
