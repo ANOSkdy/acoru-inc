@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { ContactForm } from "./ContactForm";
+import { ContactChat } from "./ContactChat";
 import { getNewsBySlug } from "@/lib/content";
 import { knowledgeTopic } from "@/lib/news-editorial";
 import { pageMetadata } from "@/lib/messaging";
@@ -39,6 +39,9 @@ export default async function ContactPage({ searchParams }: {
               <p>
                 今の記録と手作業の流れから整理したい場合は、業務データ診断（15万円・税抜）もご案内できます。
               </p>
+              <p>
+                下のチャットで、いくつかの質問に順番にお答えください。最後に内容を確認してから送信します。
+              </p>
             </div>
           </div>
         </Container>
@@ -46,7 +49,7 @@ export default async function ContactPage({ searchParams }: {
 
       <Section className="pt-0 pb-10">
         <Container>
-          <ContactForm key={knowledgeSlug ?? osasalRequest ?? "general"} osasalRequest={osasalRequest} knowledgeSlug={knowledgeSlug} />
+          <ContactChat key={knowledgeSlug ?? osasalRequest ?? "general"} osasalRequest={osasalRequest} knowledgeSlug={knowledgeSlug} />
         </Container>
       </Section>
 
