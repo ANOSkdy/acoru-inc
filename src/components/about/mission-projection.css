@@ -1,0 +1,55 @@
+/* ミッションの投影：#534491 と白だけで構成する。 */
+.mp { position: relative; overflow: hidden; border-radius: 32px; background: #534491; color: #F8F7FB; isolation: isolate; }
+.mp::after { /* 投影面のわずかな走査線 */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px);
+}
+.mp-stage {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0;
+  min-height: clamp(420px, 62vh, 600px); padding: clamp(32px, 5vw, 56px) clamp(20px, 5vw, 64px) clamp(40px, 6vw, 72px);
+  text-align: center;
+}
+.mp-mark {
+  position: relative; z-index: 2; flex: none; width: clamp(64px, 9vw, 104px); height: auto; fill: #FFFFFF;
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, .55));
+  animation: mp-mark 1s cubic-bezier(.2, .8, .2, 1) both, mp-glow 1.2s ease-out 1s both;
+}
+.mp-beam {
+  /* ロゴから下へ広がる光の円錐 */
+  position: absolute; z-index: 0; left: 50%; top: calc(clamp(32px, 5vw, 56px) + clamp(40px, 5.5vw, 64px));
+  width: min(140%, 1200px); height: calc(100% - clamp(32px, 5vw, 56px) - clamp(40px, 5.5vw, 64px));
+  transform: translateX(-50%); transform-origin: 50% 0;
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .16) 45%, rgba(255, 255, 255, .06) 100%);
+  animation: mp-beam 1s cubic-bezier(.3, .7, .2, 1) .55s both;
+}
+.mp-screen { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(28px, 5vw, 56px); }
+.mp-label { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .42em; color: #DCD8EE; animation: mp-project .7s ease-out 1.05s both; }
+.mp-text {
+  margin: 0; max-width: 100%;
+  font-family: var(--font-hero-display), "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: clamp(20px, 2.9vw, 40px); font-weight: 900; line-height: 1.45; letter-spacing: .02em;
+  text-shadow: 0 0 24px rgba(255, 255, 255, .35);
+}
+/* 読点ごとに1行。狭い画面では文節の切れ目で折り返す */
+.mp-line { display: block; word-break: auto-phrase; text-wrap: balance; animation: mp-project .9s ease-out both; }
+
+@keyframes mp-mark { from { opacity: 0; transform: translateY(-12px) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes mp-glow { 0% { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); } 40% { filter: drop-shadow(0 0 32px rgba(255, 255, 255, .95)); } 100% { filter: drop-shadow(0 0 18px rgba(255, 255, 255, .55)); } }
+@keyframes mp-beam { from { opacity: 0; transform: translateX(-50%) scaleY(0); } 60% { opacity: 1; } to { opacity: 1; transform: translateX(-50%) scaleY(1); } }
+/* 映写機の立ち上がりのように、ぼやけて揺らいでから像を結ぶ */
+@keyframes mp-project {
+  0% { opacity: 0; filter: blur(10px); transform: scale(1.06); }
+  30% { opacity: .7; }
+  42% { opacity: .25; }
+  60% { opacity: .9; filter: blur(2px); }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-mark, .mp-beam, .mp-label, .mp-line { animation: none; }
+}
+@media (max-width: 640px) {
+  .mp { border-radius: 24px; }
+  .mp-beam { clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); }
+}

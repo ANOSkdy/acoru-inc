@@ -22,6 +22,7 @@ test("company contact details never publish the CMS phone or legacy email", asyn
   const image = () => null;
   const { default: AboutPage } = load("src/app/about/page.tsx", {
     "next/link": { default: link }, "next/image": { default: image },
+    "@/components/about/MissionProjection": { MissionProjection: () => null },
     "@/components/ui/Button": { Button: link },
     "@/components/ui/Container": { Container: wrapper },
     "@/components/ui/Section": { Section: wrapper },

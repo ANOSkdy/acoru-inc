@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
+import { MissionProjection } from "@/components/about/MissionProjection";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -28,17 +28,7 @@ export default async function AboutPage() {
     <>
       <Section className="pt-8 md:pt-12">
         <Container>
-          <div className="relative">
-            <Image
-              src="/acoru-wide-logo.png"
-              alt="Acoruのイメージビジュアル"
-              width={1584}
-              height={396}
-              priority
-              sizes="(min-width: 1024px) 960px, (min-width: 768px) 100vw, 100vw"
-              className="h-auto w-full rounded-3xl object-contain"
-            />
-          </div>
+          <MissionProjection mission={companyPositioning.mission} />
         </Container>
       </Section>
 
@@ -82,21 +72,6 @@ export default async function AboutPage() {
               <Button href="/service" className="px-6 tracking-[0.22em]" variant="ghost">
                 サービスを見る
               </Button>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-5 md:px-7 md:py-6">
-              <h2 className="text-sm font-semibold tracking-[0.18em] text-slate-500">MISSION</h2>
-              <p className="mt-2 text-lg font-semibold text-slate-900 sm:text-xl">{companyPositioning.mission}</p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-5 md:px-7 md:py-6">
-              <h2 className="text-sm font-semibold tracking-[0.18em] text-slate-500">VISION</h2>
-              <p className="mt-2 text-lg font-semibold text-slate-900 sm:text-xl">{companyPositioning.vision}</p>
             </div>
           </div>
         </Container>
