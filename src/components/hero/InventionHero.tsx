@@ -151,7 +151,8 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
               </span>
               <span className="inv-title-line"><span className="inv-title-verb">{taglineLines[1]}</span></span>
             </h1>
-            <p>{valueMessage}</p>
+            {/* 文ごとに行を分け、幅が足りないときは文節の切れ目で折り返す */}
+            <p className="inv-lead">{valueMessage.split(/(?<=。)/).map((sentence) => <span key={sentence} className="inv-lead-line">{sentence}</span>)}</p>
             <div className="inv-ctas">
               <Link className="inv-btn" href={primaryCta.href}>{primaryCta.label}<span aria-hidden="true">→</span></Link>
             </div>
