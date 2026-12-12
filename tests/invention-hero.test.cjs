@@ -193,8 +193,9 @@ test("HTML carries the h1, CTA and case cards; the canvas is decoration only", (
   const h1 = all.filter((node) => node.type === "h1");
   assert.equal(h1.length, 1);
   assert.equal(text(h1[0]), "「こんなことができたらいいな」を、発明する。");
-  // Two fixed lines: the quote, then the verb.
-  assert.deepEqual(nodes(h1[0]).filter((node) => node.props?.className === "inv-title-line").map(text), ["「こんなことができたらいいな」", "を、発明する。"]);
+  // Two fixed lines: the quote (its brackets open outward on load), then the verb.
+  assert.deepEqual(nodes(h1[0]).filter((node) => /^inv-quote/.test(node.props?.className ?? "") && typeof node.props.children === "string").map((node) => node.props.children), ["「", "こんなことができたらいいな", "」"]);
+  assert.deepEqual(nodes(h1[0]).filter((node) => node.props?.className === "inv-title-line").map((node) => text(node)), ["「こんなことができたらいいな」", "を、発明する。"]);
   assert.match(text(scene.tree), /日々の仕事の困りごとから、まだ世の中にないサービスの構想まで。/);
   assert.ok(all.some((node) => node.props?.href === "/contact" && /アイデアを相談する/.test(text(node))));
   assert.equal(all.find((node) => node.type === "canvas").props["aria-hidden"], "true");

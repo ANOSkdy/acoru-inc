@@ -35,7 +35,11 @@
 }
 .inv-hero[data-scroll-motion="false"] .inv-static { display: block; }
 .inv-hero:not([data-scroll-motion="true"]) .inv-canvas { display: none; }
-@media (prefers-reduced-motion: reduce) { .inv-static { display: block; } .inv-btn, .inv-case-thumb img { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .inv-static { display: block; }
+  .inv-btn, .inv-case-thumb img { transition: none; }
+  .inv-copy, .inv-copy * { animation: none !important; }
+}
 
 .inv-copy {
   position: absolute; z-index: 2; left: var(--inv-gutter); top: 50%;
@@ -46,6 +50,26 @@
 .inv-copy { container-type: inline-size; }
 .inv-copy h1 { margin: .4em 0 .5em; font-size: min(calc(100cqi / 15.6), 60px); line-height: 1.3; }
 .inv-title-line { display: block; white-space: nowrap; }
+
+/* ホームの見出し「開く」：カギかっこが中央で閉じた状態から左右へ開き、中の言葉が中央から広がって現れる。
+   続いて「を、発明する。」が押し出されるように現れ、説明文とボタンが続く。箱が開いて道具が飛び出す動きと呼応する。
+   CSS だけで読み込み時に一度再生し、既定値は完成形。 */
+.inv-quote, .inv-quote-body, .inv-title-verb { display: inline-block; }
+/* 本文13文字の半分（約6.6字分）だけ内側に寄せた位置から開く */
+.inv-quote-open { animation: inv-quote-open .8s cubic-bezier(.6, 0, .2, 1) .45s both, inv-fade .3s ease-out .15s both; }
+.inv-quote-close { animation: inv-quote-close .8s cubic-bezier(.6, 0, .2, 1) .45s both, inv-fade .3s ease-out .15s both; }
+.inv-quote-body { animation: inv-unfold .8s cubic-bezier(.6, 0, .2, 1) .45s both; }
+.inv-title-verb { transform-origin: 0 80%; animation: inv-pop .7s cubic-bezier(.3, 1.5, .5, 1) 1.15s both; }
+.inv-copy .inv-eyebrow { animation: inv-fade .6s ease-out .05s both; }
+.inv-copy > p:not(.inv-eyebrow) { animation: inv-up .7s ease-out 1.45s both; }
+.inv-ctas { animation: inv-up .7s ease-out 1.65s both; }
+
+@keyframes inv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes inv-quote-open { from { transform: translateX(6.6em); } to { transform: none; } }
+@keyframes inv-quote-close { from { transform: translateX(-6.6em); } to { transform: none; } }
+@keyframes inv-unfold { from { clip-path: inset(0 50% 0 50%); opacity: .2; } to { clip-path: inset(0 -2% 0 -2%); opacity: 1; } }
+@keyframes inv-pop { from { opacity: 0; transform: translateY(.35em) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes inv-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .inv-copy > p:not(.inv-eyebrow) { margin: 0; max-width: 32em; color: var(--inv-soft); }
 .inv-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .inv-btn {

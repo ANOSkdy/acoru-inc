@@ -6,10 +6,11 @@ const test = require("node:test");
 
 const read = (file) => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
 
-// About・サービス・Knowledge のヒーローは画像を使わず、それぞれ独自のCSSモーションで見せる。
+// ホーム・About・サービス・Knowledge のヒーローは画像を使わず、それぞれ独自のCSSモーションで見せる。
 const heroes = [
   { page: "src/app/about/page.tsx", component: "src/components/about/MissionProjection.tsx", css: "src/components/about/mission-projection.css", prefix: "mp" },
   { page: "src/app/service/page.tsx", component: "src/components/service/ServiceHero.tsx", css: "src/components/service/service-hero.css", prefix: "svh" },
+  { page: "src/app/page.tsx", component: "src/components/hero/InventionHero.tsx", css: "src/components/hero/invention-hero.css", prefix: "inv" },
   { page: "src/app/knowledge/page.tsx", component: "src/app/knowledge/page.tsx", css: "src/app/knowledge/knowledge.css", prefix: "kmh" },
 ];
 
@@ -19,7 +20,9 @@ test("page heroes use no hero image and draw the Acoru mark as SVG", () => {
   const knowledge = read("src/app/knowledge/page.tsx");
   const masthead = knowledge.slice(knowledge.indexOf('<header className="knowledge-masthead"'), knowledge.indexOf("</header>"));
   assert.doesNotMatch(masthead, /<Image/);
-  for (const { component } of heroes) assert.match(read(component), /acoruMarkPaths/);
+  for (const { component } of heroes.filter(({ prefix }) => prefix !== "inv")) assert.match(read(component), /acoruMarkPaths/);
+  // The home hero draws its box and mark on a canvas; its only image is the static fallback drawn by the same code.
+  assert.match(read("src/components/hero/shapes.ts"), /acoruMarkPaths/);
 });
 
 test("each hero has its own motion and honours reduced motion", () => {

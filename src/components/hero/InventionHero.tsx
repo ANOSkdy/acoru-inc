@@ -141,8 +141,16 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
           <noscript><style>{".inv-static{display:block}"}</style></noscript>
           <div className="inv-copy">
             <p className="inv-eyebrow">北海道・札幌発</p>
-            {/* 「…」までを1行目、「を、発明する。」を2行目に固定する */}
-            <h1 id="inv-hero-title">{taglineLines.map((line) => <span key={line} className="inv-title-line">{line}</span>)}</h1>
+            {/* 「…」までを1行目、「を、発明する。」を2行目に固定する。
+                登場時は箱と呼応して、カギかっこが中央から左右へ開き、中の言葉が現れる */}
+            <h1 id="inv-hero-title">
+              <span className="inv-title-line">
+                <span className="inv-quote inv-quote-open">{taglineLines[0].slice(0, 1)}</span>
+                <span className="inv-quote-body">{taglineLines[0].slice(1, -1)}</span>
+                <span className="inv-quote inv-quote-close">{taglineLines[0].slice(-1)}</span>
+              </span>
+              <span className="inv-title-line"><span className="inv-title-verb">{taglineLines[1]}</span></span>
+            </h1>
             <p>{valueMessage}</p>
             <div className="inv-ctas">
               <Link className="inv-btn" href={primaryCta.href}>{primaryCta.label}<span aria-hidden="true">→</span></Link>
