@@ -119,6 +119,17 @@ test("parts stay on screen at 360px wide", () => {
   assert.equal(layout.partTargets.length, 6);
 });
 
+test("on wide screens the box sits in a region mirroring the copy and centred on it", () => {
+  const { sceneRegion } = load("src/components/hero/InventionHero.tsx", { useRef() {}, useEffect() {} });
+  const copy = { x: 300, y: 380, w: 760, h: 320 };
+  const region = sceneRegion(1920, 1000, 78, copy);
+  assert.equal(region.x + region.w, 1920 - copy.x, "right margin equals the copy's left margin");
+  assert.equal(region.x, copy.x + copy.w + 24);
+  assert.equal(Math.round(region.y + region.h / 2), copy.y + copy.h / 2, "vertically centred on the copy");
+  const phone = sceneRegion(360, 740, 78, { x: 16, y: 470, w: 328, h: 230 });
+  assert.ok(phone.y + phone.h <= 470 && phone.x === 12, "phones keep the box above the copy");
+});
+
 function mountHero({ reduced = false, canvas = true } = {}) {
   const frames = new Map();
   let sequence = 0, effect;

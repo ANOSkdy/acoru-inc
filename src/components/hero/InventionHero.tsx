@@ -15,13 +15,19 @@ const quoteEnd = brandMessage.indexOf("」") + 1;
 const taglineLines = [brandMessage.slice(0, quoteEnd), brandMessage.slice(quoteEnd)];
 
 // Free region for the box and parts: right of the copy on desktop, above it on phones.
+// On desktop the region mirrors the copy's left margin on the right and is centred on
+// the copy vertically, so copy and box read as one centred composition on wide screens.
 export function sceneRegion(width: number, height: number, header: number, copy: Rect): Rect {
   if (width < MOBILE) {
     const top = header + 12;
     return { x: 12, y: top, w: width - 24, h: Math.max(140, copy.y - 16 - top) };
   }
   const left = copy.x + copy.w + 24;
-  return { x: left, y: header + 24, w: Math.max(200, width - left - 32), h: Math.max(200, height - header - 64) };
+  const w = Math.max(200, width - copy.x - left);
+  const top = header + 24, bottom = height - 40;
+  const h = Math.max(200, Math.min(bottom - top, w * 0.95));
+  const y = Math.min(bottom - h, Math.max(top, copy.y + copy.h / 2 - h / 2));
+  return { x: left, y, w, h };
 }
 
 export function InventionHero({ cases }: { cases: HeroCase[] }) {
