@@ -4,10 +4,10 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { BusinessCards } from "@/components/business/BusinessCards";
 import { InventionHero, type HeroCase } from "@/components/hero/InventionHero";
+import { WishCards } from "@/components/wishes/WishCards";
 import { getCases, getArticlesForSection } from "@/lib/content";
-import { caseHighlights, featuredCaseSlugs, pageMetadata, primaryCta, wishes } from "@/lib/messaging";
+import { caseHighlights, featuredCaseSlugs, pageMetadata, primaryCta } from "@/lib/messaging";
 import { broadcastProgramLabel, broadcastVerb, osasal } from "@/lib/osasal";
 
 export const metadata: Metadata = pageMetadata("home", "/");
@@ -60,18 +60,6 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <Section id="business" className="acoru-b-business-shell">
-          <Container className="acoru-b-content-shell">
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <p className="acoru-b-eyebrow">事業紹介</p>
-                <h2 className="acoru-b-after-title">つくって、育てるまで</h2>
-              </div>
-              <BusinessCards />
-            </div>
-          </Container>
-        </Section>
-
         <Section id="questions" className="acoru-b-inventory-shell">
           <Container className="acoru-b-content-shell">
             <div className="space-y-6">
@@ -79,18 +67,7 @@ export default async function HomePage() {
                 <p className="acoru-b-eyebrow">できたらいいな</p>
                 <h2 className="acoru-b-after-title">こんなこと、できたらいいと思いませんか</h2>
               </div>
-              <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                {wishes.map((item, index) => (
-                  <li key={item.wish} className="flex flex-col gap-3 rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm shadow-slate-100/70">
-                    <p className="text-xs font-semibold tracking-[0.2em] text-[#534491]">{String(index + 1).padStart(2, "0")}</p>
-                    <p className="text-lg font-semibold leading-snug text-slate-900 [word-break:auto-phrase]">
-                      {/* 読点ごとにまとまりを保ち、語の途中で折り返さない */}
-                      {item.wish.split(/(?<=、)/).map((part) => <span key={part} className="inline-block">{part}</span>)}
-                    </p>
-                    <p className="text-sm leading-7 text-slate-600">{item.detail}</p>
-                  </li>
-                ))}
-              </ul>
+              <WishCards />
               <p className="text-sm leading-7 text-slate-600 sm:text-base">
                 日報やExcelの案件表、事務員だけが知っている確認手順まで、今の仕事の流れから「できたらいいな」を形にします。<strong className="font-semibold text-[#534491]">紙やExcelのままでも始められます。</strong>
               </p>

@@ -1,0 +1,74 @@
+/* ホームの「できたらいいな」カード：#534491 と白、その淡い色だけで描く。既定値が完成形。 */
+.wz-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); padding: 0; list-style: none; }
+.wz-card {
+  display: flex; flex-direction: column; gap: 10px; padding: 20px 24px 28px; border: 1px solid #E2E8F0; border-radius: 24px;
+  background: #FFFFFF; box-shadow: 0 1px 2px rgb(241 245 249 / .7);
+}
+.wz-art { display: block; margin: -4px -8px 8px; border-radius: 16px; background: #F5F3FA; }
+.wz-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wz-num { margin: 0; color: #534491; font-size: 12px; font-weight: 600; letter-spacing: .2em; }
+.wz-wish { margin: 0; color: #0F172A; font-size: clamp(19px, 1.7vw, 22px); font-weight: 700; line-height: 1.45; word-break: auto-phrase; }
+.wz-wish > span { display: inline-block; }
+.wz-detail { margin: 0; color: #334155; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.85; word-break: auto-phrase; text-wrap: pretty; }
+
+/* 絵の部品 */
+.wz-art svg * { vector-effect: non-scaling-stroke; }
+.wz-solid { fill: #FFFFFF; stroke: #534491; stroke-width: 2; }
+.wz-ink { fill: none; stroke: #534491; stroke-width: 2; stroke-linecap: round; }
+.wz-axis { fill: none; stroke: #B9AFDA; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wz-fill { fill: #534491; }
+.wz-soft, .wz-row { fill: #DCD8EE; }
+.wz-day { fill: #B9AFDA; }
+.wz-today { fill: none; stroke: #534491; stroke-width: 2.5; }
+.wz-line { fill: none; stroke: #534491; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.wz-coin-text { fill: #FFFFFF; font-size: 15px; font-weight: 700; font-family: sans-serif; }
+.wz-coin-text-s { font-size: 11px; }
+.wz-tag-dot { fill: #FFFFFF; }
+.wz-wave { fill: none; stroke: #534491; stroke-width: 2.5; stroke-linecap: round; }
+.wz-check-mark { fill: none; stroke: #FFFFFF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.wz-hand { fill: none; stroke: #534491; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; }
+.wz-flow { fill: none; stroke: #B9AFDA; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 4 6; }
+.wz-cal, .wz-today, .wz-coin, .wz-phone, .wz-wave, .wz-doc, .wz-row, .wz-check, .wz-slip, .wz-total { transform-box: fill-box; }
+.wz-today, .wz-coin, .wz-check { transform-origin: 50% 50%; }
+.wz-wave { transform-origin: 0 50%; }
+.wz-row, .wz-total { transform-origin: 0 50%; }
+
+/* 動き：JS が data-wz="ready" で開始状態に止め、画面に入ったら "play" で再生する */
+.wz-list[data-wz] .wz-cal { animation: wz-rise .6s ease-out .1s both; }
+.wz-list[data-wz] .wz-today { animation: wz-pop .5s cubic-bezier(.3, 1.6, .5, 1) .7s both; }
+.wz-list[data-wz] .wz-line { animation: wz-draw 1s ease-out 1s both; }
+.wz-list[data-wz] .wz-coin { animation: wz-pop .5s cubic-bezier(.3, 1.6, .5, 1) 1.9s both, wz-bob 3s ease-in-out 2.6s infinite; }
+
+.wz-list[data-wz] .wz-phone { animation: wz-approach .9s cubic-bezier(.3, 1, .4, 1) .2s both; }
+.wz-list[data-wz] .wz-wave-1 { animation: wz-ripple 1.8s ease-out 1.1s infinite; }
+.wz-list[data-wz] .wz-wave-2 { animation: wz-ripple 1.8s ease-out 1.35s infinite; }
+.wz-list[data-wz] .wz-doc { animation: wz-fade .5s ease-out 1.1s both; }
+.wz-list[data-wz] .wz-row-1 { animation: wz-fill .4s ease-out 1.5s both; }
+.wz-list[data-wz] .wz-row-2 { animation: wz-fill .4s ease-out 1.7s both; }
+.wz-list[data-wz] .wz-row-3 { animation: wz-fill .4s ease-out 1.9s both; }
+.wz-list[data-wz] .wz-check { animation: wz-pop .5s cubic-bezier(.3, 1.6, .5, 1) 2.3s both; }
+
+.wz-list[data-wz] .wz-hand { animation: wz-draw 1.4s linear .2s both; }
+.wz-list[data-wz] .wz-flow { animation: wz-fade .3s ease-out 1.5s both, wz-stream 1s linear 1.5s infinite; }
+.wz-list[data-wz] .wz-slip { animation: wz-rise .6s ease-out 1.8s both; }
+.wz-list[data-wz] .wz-total { animation: wz-fill .5s ease-out 2.4s both; }
+
+.wz-list[data-wz="ready"] * { animation-play-state: paused !important; }
+
+@keyframes wz-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes wz-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wz-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes wz-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wz-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes wz-approach { from { opacity: 0; transform: translateX(40px) rotate(8deg); } to { opacity: 1; transform: none; } }
+@keyframes wz-ripple { 0% { opacity: 0; transform: scale(.6); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
+@keyframes wz-fill { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes wz-stream { to { stroke-dashoffset: -10; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wz-list * { animation: none !important; }
+}
+@media (max-width: 767px) {
+  .wz-list { grid-template-columns: minmax(0, 1fr); }
+  .wz-card { padding: 16px 20px 24px; }
+}

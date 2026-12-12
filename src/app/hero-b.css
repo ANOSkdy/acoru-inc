@@ -40,7 +40,6 @@ main [id]:not(.acoru-b-anchor) { scroll-margin-top: calc(var(--acoru-header-heig
 .acoru-b-more:hover { text-decoration: underline; }
 .acoru-b-continuation { --hero-brand: #534491; background: #f6f5fa; }
 .acoru-b-content-shell { max-width: 1180px; padding-inline: clamp(16px, 8vw, 120px); }
-.acoru-b-business-shell { padding-block: 64px 48px; }
 .acoru-b-inventory-shell { padding-block: 48px; }
 .acoru-b-news-shell { padding-block: 48px; scroll-margin-top: 64px; }
 .acoru-b-contact-shell { padding-block: 48px 112px; }
