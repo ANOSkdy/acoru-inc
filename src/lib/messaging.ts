@@ -134,6 +134,7 @@ export const caseHighlights: Record<string, CaseHighlight> = {
     company: "タカセ設備",
     achieved: "確認が必要な納品書の明細だけを、すぐに見つけられる",
     challenge: "月100〜150枚ほどの納品書をExcel台帳と目視で見比べ、変更を探して転記していた。",
+    tag: "住宅設備工事・AI活用",
   },
 };
 
@@ -142,8 +143,8 @@ export function caseHeadline(slug: string, fallback: string) {
   return highlight ? `${highlight.company}｜${highlight.achieved}` : fallback;
 }
 
-// トップのヒーローに着地する事例。現行スライダーと同じ3件・同じ順番。
-export const featuredCaseSlugs = ["jr-hokkaido-system-renewal", "sugimura-kenki-nfc-nippo", "jr-hokkaido-sier-collaboration"] as const;
+// トップのヒーローに着地する事例（3件・この順番）。
+export const featuredCaseSlugs = ["jr-hokkaido-system-renewal", "sugimura-kenki-nfc-nippo", "takase-setsubi-delivery-note-management"] as const;
 
 // 各ページの title・description。og:title・og:description も同じ文言にする。
 // title は「価値の言葉｜検索される言葉｜社名」。ブランドの言葉を前半、検索語を後半に置く。

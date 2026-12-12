@@ -19,7 +19,7 @@ export default async function HomePage() {
   const [news, cases] = await Promise.all([getArticlesForSection("news"), getCases()]);
   const latestNews = news.slice(0, 5);
   const featured: readonly string[] = featuredCaseSlugs;
-  // Same three cases, in the same order, as the previous case slider.
+  // The three featured cases, in order.
   const heroCases: HeroCase[] = [
     ...featured.flatMap((slug) => cases.filter((item) => item.slug === slug)),
     ...cases.filter((item) => !featured.includes(item.slug)),

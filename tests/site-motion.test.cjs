@@ -185,6 +185,6 @@ test("home keeps hero → wishes → news → contact (no business section), wit
   assert.match(page, /overflow-hidden rounded-\[32px\] border border-slate-200 bg-slate-50\/70/);
   assert.match(page, /n\.category \?\? "NEWS"/);
   const {featuredCaseSlugs, wishes} = loadComponent("src/lib/messaging.ts", {}, {});
-  assert.deepEqual([...featuredCaseSlugs], ["jr-hokkaido-system-renewal", "sugimura-kenki-nfc-nippo", "jr-hokkaido-sier-collaboration"]);
+  assert.deepEqual([...featuredCaseSlugs], ["jr-hokkaido-system-renewal", "sugimura-kenki-nfc-nippo", "takase-setsubi-delivery-note-management"]);
   assert.equal(wishes.length, 3);
 });
