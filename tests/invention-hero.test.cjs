@@ -119,13 +119,13 @@ test("parts stay on screen at 360px wide", () => {
   assert.equal(layout.partTargets.length, 6);
 });
 
-test("on wide screens the box sits in a region mirroring the copy and centred on it", () => {
+test("the box sits above the centred copy at every width", () => {
   const { sceneRegion } = load("src/components/hero/InventionHero.tsx", { useRef() {}, useEffect() {} });
-  const copy = { x: 300, y: 380, w: 760, h: 320 };
+  const copy = { x: 300, y: 620, w: 1320, h: 300 };
   const region = sceneRegion(1920, 1000, 78, copy);
-  assert.equal(region.x + region.w, 1920 - copy.x, "right margin equals the copy's left margin");
-  assert.equal(region.x, copy.x + copy.w + 24);
-  assert.equal(Math.round(region.y + region.h / 2), copy.y + copy.h / 2, "vertically centred on the copy");
+  assert.deepEqual([region.x, region.w], [copy.x, copy.w], "shares the copy's left and right edges");
+  assert.equal(region.y, 78 + 24);
+  assert.equal(region.y + region.h, copy.y - 24, "ends just above the copy");
   const phone = sceneRegion(360, 740, 78, { x: 16, y: 470, w: 328, h: 230 });
   assert.ok(phone.y + phone.h <= 470 && phone.x === 12, "phones keep the box above the copy");
 });
@@ -263,7 +263,8 @@ test("CSS holds a fixed 200vh section, a sticky stage and the static fallback", 
   const css = fs.readFileSync(path.join(root, "src/components/hero/invention-hero.css"), "utf8");
   assert.match(css, /\[data-scroll-motion="true"\] \{ height: 200vh; \}/);
   assert.match(css, /position: sticky/);
-  assert.match(css, /\.inv-title-line \{ display: block; white-space: nowrap; \}/);
+  assert.match(css, /\.inv-title-line \{ display: inline; white-space: nowrap; \}/);
+  assert.match(css, /max-width: 760px\)[\s\S]*\.inv-title-line \{ display: block; \}/, "phones keep two lines");
   assert.match(css, /font-size: min\(calc\(100cqi \/ 15\.6\), 60px\)/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /\[data-scroll-motion="false"\] \.inv-static \{ display: block; \}/);

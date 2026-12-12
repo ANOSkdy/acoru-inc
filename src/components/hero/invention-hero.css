@@ -29,9 +29,11 @@
 .inv-stage { position: relative; }
 .inv-screen { position: relative; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
 .inv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+/* 縦積み：箱とパーツが上、コピーが下。静止画はコピーの上の空きに置く */
 .inv-static {
   display: none; position: absolute; object-fit: contain; object-position: center bottom;
-  top: calc(var(--acoru-header-height) + 24px); bottom: 40px; right: var(--inv-gutter); width: calc(100% - min(46vw, 760px) - 2 * var(--inv-gutter) - 24px); height: auto;
+  top: calc(var(--acoru-header-height) + 24px); left: var(--inv-gutter); width: calc(100% - 2 * var(--inv-gutter));
+  height: max(200px, calc(100svh - var(--acoru-header-height) - 440px));
 }
 .inv-hero[data-scroll-motion="false"] .inv-static { display: block; }
 .inv-hero:not([data-scroll-motion="true"]) .inv-canvas { display: none; }
@@ -42,14 +44,15 @@
 }
 
 .inv-copy {
-  position: absolute; z-index: 2; left: var(--inv-gutter); top: 50%;
-  width: min(46vw, 760px); transform: translateY(-50%); margin-top: calc(var(--acoru-header-height) / 2);
+  position: absolute; z-index: 2; left: var(--inv-gutter); right: var(--inv-gutter); bottom: clamp(40px, 7svh, 72px);
+  text-align: center;
 }
 .inv-eyebrow { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .08em; color: var(--inv-soft); }
-/* 見出しは2行固定。1行目「…」の15文字がコピー欄の幅にちょうど収まる大きさにする */
+/* 見出しは広い画面では1行（22字）、スマホでは「…」までと「を、発明する。」の2行に固定する。
+   どちらもコピー欄の幅に収まる大きさにする */
 .inv-copy { container-type: inline-size; }
-.inv-copy h1 { margin: .4em 0 .5em; font-size: min(calc(100cqi / 15.6), 60px); line-height: 1.3; }
-.inv-title-line { display: block; white-space: nowrap; }
+.inv-copy h1 { margin: .35em 0 .45em; font-size: min(calc(100cqi / 23), 64px); line-height: 1.3; white-space: nowrap; }
+.inv-title-line { display: inline; white-space: nowrap; }
 
 /* ホームの見出し「開く」：カギかっこが中央で閉じた状態から左右へ開き、中の言葉が中央から広がって現れる。
    続いて「を、発明する。」が押し出されるように現れ、説明文とボタンが続く。箱が開いて道具が飛び出す動きと呼応する。
@@ -59,7 +62,7 @@
 .inv-quote-open { animation: inv-quote-open .8s cubic-bezier(.6, 0, .2, 1) .45s both, inv-fade .3s ease-out .15s both; }
 .inv-quote-close { animation: inv-quote-close .8s cubic-bezier(.6, 0, .2, 1) .45s both, inv-fade .3s ease-out .15s both; }
 .inv-quote-body { animation: inv-unfold .8s cubic-bezier(.6, 0, .2, 1) .45s both; }
-.inv-title-verb { transform-origin: 0 80%; animation: inv-pop .7s cubic-bezier(.3, 1.5, .5, 1) 1.15s both; }
+.inv-title-verb { transform-origin: 50% 80%; animation: inv-pop .7s cubic-bezier(.3, 1.5, .5, 1) 1.15s both; }
 .inv-copy .inv-eyebrow { animation: inv-fade .6s ease-out .05s both; }
 .inv-copy > p:not(.inv-eyebrow) { animation: inv-up .7s ease-out 1.45s both; }
 .inv-ctas { animation: inv-up .7s ease-out 1.65s both; }
@@ -70,10 +73,10 @@
 @keyframes inv-unfold { from { clip-path: inset(0 50% 0 50%); opacity: .2; } to { clip-path: inset(0 -2% 0 -2%); opacity: 1; } }
 @keyframes inv-pop { from { opacity: 0; transform: translateY(.35em) scale(.92); } to { opacity: 1; transform: none; } }
 @keyframes inv-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.inv-copy > p:not(.inv-eyebrow) { margin: 0; max-width: 32em; color: var(--inv-soft); }
+.inv-copy > p:not(.inv-eyebrow) { margin: 0 auto; max-width: 32em; color: var(--inv-soft); }
 .inv-lead { word-break: auto-phrase; text-wrap: pretty; }
 .inv-lead-line { display: block; }
-.inv-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.inv-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 .inv-btn {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 16px;
   width: min(100%, 320px); min-height: 48px; padding: 0 28px; border-radius: 999px;
@@ -116,11 +119,13 @@
 .inv-hero[data-scroll-motion="true"] [data-case-card] { opacity: 0; }
 
 @media (max-width: 760px) {
-  .inv-copy { top: auto; right: 16px; bottom: 40px; left: 16px; width: auto; transform: none; margin: 0; }
+  .inv-copy { right: 16px; bottom: 40px; left: 16px; }
+  .inv-copy h1 { font-size: min(calc(100cqi / 15.6), 60px); }
+  .inv-title-line { display: block; }
   .inv-copy > p:not(.inv-eyebrow) { font-size: 14px; }
   .inv-ctas { margin-top: 18px; }
   .inv-btn { min-height: 44px; }
-  .inv-static { top: calc(var(--acoru-header-height) + 12px); right: 12px; bottom: auto; left: 12px; width: auto; height: 38svh; }
+  .inv-static { top: calc(var(--acoru-header-height) + 12px); left: 12px; width: calc(100% - 24px); height: 38svh; }
   .inv-cases { gap: 12px; }
   .inv-hero[data-scroll-motion="true"] .inv-cases { justify-content: flex-start; padding: calc(var(--acoru-header-height) + 16px) 16px 16px; }
   .inv-case-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
