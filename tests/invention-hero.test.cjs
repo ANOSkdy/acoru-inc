@@ -119,6 +119,17 @@ test("parts stay on screen at 360px wide", () => {
   assert.equal(layout.partTargets.length, 6);
 });
 
+test("the box sits above the centred copy at every width", () => {
+  const { sceneRegion } = load("src/components/hero/InventionHero.tsx", { useRef() {}, useEffect() {} });
+  const copy = { x: 300, y: 620, w: 1320, h: 300 };
+  const region = sceneRegion(1920, 1000, 78, copy);
+  assert.deepEqual([region.x, region.w], [copy.x, copy.w], "shares the copy's left and right edges");
+  assert.equal(region.y, 78 + 24);
+  assert.equal(region.y + region.h, copy.y - 24, "ends just above the copy");
+  const phone = sceneRegion(360, 740, 78, { x: 16, y: 470, w: 328, h: 230 });
+  assert.ok(phone.y + phone.h <= 470 && phone.x === 12, "phones keep the box above the copy");
+});
+
 function mountHero({ reduced = false, canvas = true } = {}) {
   const frames = new Map();
   let sequence = 0, effect;
@@ -182,8 +193,12 @@ test("HTML carries the h1, CTA and case cards; the canvas is decoration only", (
   const h1 = all.filter((node) => node.type === "h1");
   assert.equal(h1.length, 1);
   assert.equal(text(h1[0]), "「こんなことができたらいいな」を、発明する。");
+  // Two fixed lines: the quote (its brackets open outward on load), then the verb.
+  assert.deepEqual(nodes(h1[0]).filter((node) => /^inv-quote/.test(node.props?.className ?? "") && typeof node.props.children === "string").map((node) => node.props.children), ["「", "こんなことができたらいいな", "」"]);
+  assert.deepEqual(nodes(h1[0]).filter((node) => node.props?.className === "inv-title-line").map((node) => text(node)), ["「こんなことができたらいいな」", "を、発明する。"]);
+  assert.deepEqual(all.filter((node) => node.props?.className === "inv-lead-line").map((node) => text(node)), ["日々の仕事の困りごとから、まだ世の中にないサービスの構想まで。", "技術と創造力で、企業の想像を形にする。"]);
   assert.match(text(scene.tree), /日々の仕事の困りごとから、まだ世の中にないサービスの構想まで。/);
-  assert.ok(all.some((node) => node.props?.href === "/contact" && /アイデアを相談する/.test(text(node))));
+  assert.ok(!all.some((node) => node.props?.href === "/contact"), "the hero has no consultation button");
   assert.equal(all.find((node) => node.type === "canvas").props["aria-hidden"], "true");
   assert.equal(all.filter((node) => node.props?.["data-case-card"]).length, 3);
   assert.deepEqual(all.filter((node) => /^\/cases\/case-/.test(node.props?.href ?? "")).map((node) => node.props.href), ["/cases/case-0", "/cases/case-1", "/cases/case-2"]);
@@ -248,6 +263,9 @@ test("CSS holds a fixed 200vh section, a sticky stage and the static fallback", 
   const css = fs.readFileSync(path.join(root, "src/components/hero/invention-hero.css"), "utf8");
   assert.match(css, /\[data-scroll-motion="true"\] \{ height: 200vh; \}/);
   assert.match(css, /position: sticky/);
+  assert.match(css, /\.inv-title-line \{ display: inline; white-space: nowrap; \}/);
+  assert.match(css, /max-width: 760px\)[\s\S]*\.inv-title-line \{ display: block; \}/, "phones keep two lines");
+  assert.match(css, /font-size: min\(calc\(100cqi \/ 15\.6\), 60px\)/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /\[data-scroll-motion="false"\] \.inv-static \{ display: block; \}/);
   // Colours: #534491, its tonal steps, and the brand whites/inks only.

@@ -4,22 +4,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-import { brandMessage, primaryCta, valueMessage } from "@/lib/messaging";
+import { brandMessage, valueMessage } from "@/lib/messaging";
 import { drawScene, getHeroProgress, getSceneLayout, INTRO_MS, overlayState, sceneProgress, type CardRect, type Rect, type SceneLayout } from "./scene";
 import "./invention-hero.css";
 
 export type HeroCase = { slug: string; company: string; headline: string; tag: string; image?: string };
 
 const MOBILE = 760;
+const quoteEnd = brandMessage.indexOf("」") + 1;
+const taglineLines = [brandMessage.slice(0, quoteEnd), brandMessage.slice(quoteEnd)];
 
-// Free region for the box and parts: right of the copy on desktop, above it on phones.
+// Free region for the box and parts: above the copy at every width (the copy sits at the
+// bottom of the stage, centred). On desktop it shares the copy's left and right edges.
 export function sceneRegion(width: number, height: number, header: number, copy: Rect): Rect {
-  if (width < MOBILE) {
-    const top = header + 12;
-    return { x: 12, y: top, w: width - 24, h: Math.max(140, copy.y - 16 - top) };
-  }
-  const left = copy.x + copy.w + 24;
-  return { x: left, y: header + 24, w: Math.max(200, width - left - 32), h: Math.max(200, height - header - 64) };
+  const phone = width < MOBILE;
+  const top = header + (phone ? 12 : 24);
+  const x = phone ? 12 : copy.x, w = phone ? width - 24 : copy.w;
+  return { x, y: top, w, h: Math.max(140, copy.y - (phone ? 16 : 24) - top) };
 }
 
 export function InventionHero({ cases }: { cases: HeroCase[] }) {
@@ -133,11 +134,18 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
           <noscript><style>{".inv-static{display:block}"}</style></noscript>
           <div className="inv-copy">
             <p className="inv-eyebrow">北海道・札幌発</p>
-            <h1 id="inv-hero-title">{brandMessage}</h1>
-            <p>{valueMessage}</p>
-            <div className="inv-ctas">
-              <Link className="inv-btn" href={primaryCta.href}>{primaryCta.label}<span aria-hidden="true">→</span></Link>
-            </div>
+            {/* 「…」までを1行目、「を、発明する。」を2行目に固定する。
+                登場時は箱と呼応して、カギかっこが中央から左右へ開き、中の言葉が現れる */}
+            <h1 id="inv-hero-title">
+              <span className="inv-title-line">
+                <span className="inv-quote inv-quote-open">{taglineLines[0].slice(0, 1)}</span>
+                <span className="inv-quote-body">{taglineLines[0].slice(1, -1)}</span>
+                <span className="inv-quote inv-quote-close">{taglineLines[0].slice(-1)}</span>
+              </span>
+              <span className="inv-title-line"><span className="inv-title-verb">{taglineLines[1]}</span></span>
+            </h1>
+            {/* 文ごとに行を分け、幅が足りないときは文節の切れ目で折り返す */}
+            <p className="inv-lead">{valueMessage.split(/(?<=。)/).map((sentence) => <span key={sentence} className="inv-lead-line">{sentence}</span>)}</p>
           </div>
         </div>
         <div className="inv-cases" id="featured-cases" role="region" aria-labelledby="inv-cases-title">

@@ -13,6 +13,7 @@ export const businessAxes = [
     title: "仕組みの発明",
     en: "BUSINESS APPLICATION",
     lead: "日々の業務の「できたらいいな」を、現場で使い続けられる仕組みにします。",
+    short: "紙・Excel・手作業を、ひとつの流れに",
     items: ["業務システム開発", "業務データ基盤", "AI・IoT活用", "業務自動化"],
     href: "/service#system",
   },
@@ -21,6 +22,7 @@ export const businessAxes = [
     title: "事業の発明",
     en: "DIGITAL PRODUCT",
     lead: "企業のアイデアを、新しい事業にします。構想の整理から、使われるプロダクトに育つまで。",
+    short: "アイデアを、使われるサービスに",
     items: ["プロダクト企画", "Webアプリ開発", "ユーザー行動分析", "プロダクトグロース"],
     href: "/service#product",
   },
@@ -30,6 +32,7 @@ export const nurtureAxis = {
   id: "nurture",
   title: "発明を、育てる",
   lead: "生まれた仕組みとプロダクトを、使い続けられる形に育てます。",
+  short: "使いながら、良くし続ける",
   items: ["デジタル顧問", "保守運用", "継続改善"],
   href: "/service#nurture",
 } as const;
