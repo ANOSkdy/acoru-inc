@@ -171,18 +171,20 @@ test("footer stays minimal and carries the brand copy", () => {
   assert.ok(nodes.some((node) => node.props?.href === "/service" && treeText(node) === "サービス"));
   assert.ok(!nodes.some((node) => node.type === "section" || node.type === "h2"));
 });
-test("home keeps hero → business → wishes → news → contact, with the same three cases", () => {
+test("home keeps hero → wishes → news → contact (no business section), with the same three cases", () => {
   const page = fs.readFileSync(path.join(__dirname, "../src/app/page.tsx"), "utf8");
-  const order = ["<InventionHero", 'id="business"', 'id="questions"', 'id="latest-news"', 'id="contact"'].map((marker) => page.indexOf(marker));
+  const order = ["<InventionHero", 'id="questions"', 'id="latest-news"', 'id="contact"'].map((marker) => page.indexOf(marker));
   assert.ok(order.every((index, i) => index >= 0 && (i === 0 || index > order[i - 1])), "section order");
   assert.doesNotMatch(page, /service-main\.jpg|<footer/);
   // The only image on the page outside the hero is the broadcast still, linked to the video.
   assert.deepEqual(page.match(/<Image [^>]*src="[^"]+"/g), ['<Image src="/osasal-hero-hbc.webp"']);
   assert.match(page, /href="\/osasal#broadcast"/);
-  assert.match(page, /wishes\.map/);
+  assert.doesNotMatch(page, /id="business"|BusinessCards/);
+  assert.match(page, /<WishCards \/>/);
+  assert.match(fs.readFileSync(path.join(__dirname, "../src/components/wishes/WishCards.tsx"), "utf8"), /wishes\.map/);
   assert.match(page, /overflow-hidden rounded-\[32px\] border border-slate-200 bg-slate-50\/70/);
   assert.match(page, /n\.category \?\? "NEWS"/);
   const {featuredCaseSlugs, wishes} = loadComponent("src/lib/messaging.ts", {}, {});
-  assert.deepEqual([...featuredCaseSlugs], ["jr-hokkaido-system-renewal", "sugimura-kenki-nfc-nippo", "jr-hokkaido-sier-collaboration"]);
+  assert.deepEqual([...featuredCaseSlugs], ["jr-hokkaido-system-renewal", "sugimura-kenki-nfc-nippo", "takase-setsubi-delivery-note-management"]);
   assert.equal(wishes.length, 3);
 });
