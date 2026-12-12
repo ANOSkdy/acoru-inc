@@ -198,7 +198,7 @@ test("HTML carries the h1, CTA and case cards; the canvas is decoration only", (
   assert.deepEqual(nodes(h1[0]).filter((node) => node.props?.className === "inv-title-line").map((node) => text(node)), ["「こんなことができたらいいな」", "を、発明する。"]);
   assert.deepEqual(all.filter((node) => node.props?.className === "inv-lead-line").map((node) => text(node)), ["日々の仕事の困りごとから、まだ世の中にないサービスの構想まで。", "技術と創造力で、企業の想像を形にする。"]);
   assert.match(text(scene.tree), /日々の仕事の困りごとから、まだ世の中にないサービスの構想まで。/);
-  assert.ok(all.some((node) => node.props?.href === "/contact" && /アイデアを相談する/.test(text(node))));
+  assert.ok(!all.some((node) => node.props?.href === "/contact"), "the hero has no consultation button");
   assert.equal(all.find((node) => node.type === "canvas").props["aria-hidden"], "true");
   assert.equal(all.filter((node) => node.props?.["data-case-card"]).length, 3);
   assert.deepEqual(all.filter((node) => /^\/cases\/case-/.test(node.props?.href ?? "")).map((node) => node.props.href), ["/cases/case-0", "/cases/case-1", "/cases/case-2"]);

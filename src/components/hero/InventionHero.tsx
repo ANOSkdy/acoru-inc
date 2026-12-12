@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-import { brandMessage, primaryCta, valueMessage } from "@/lib/messaging";
+import { brandMessage, valueMessage } from "@/lib/messaging";
 import { drawScene, getHeroProgress, getSceneLayout, INTRO_MS, overlayState, sceneProgress, type CardRect, type Rect, type SceneLayout } from "./scene";
 import "./invention-hero.css";
 
@@ -146,9 +146,6 @@ export function InventionHero({ cases }: { cases: HeroCase[] }) {
             </h1>
             {/* 文ごとに行を分け、幅が足りないときは文節の切れ目で折り返す */}
             <p className="inv-lead">{valueMessage.split(/(?<=。)/).map((sentence) => <span key={sentence} className="inv-lead-line">{sentence}</span>)}</p>
-            <div className="inv-ctas">
-              <Link className="inv-btn" href={primaryCta.href}>{primaryCta.label}<span aria-hidden="true">→</span></Link>
-            </div>
           </div>
         </div>
         <div className="inv-cases" id="featured-cases" role="region" aria-labelledby="inv-cases-title">

@@ -4,9 +4,10 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { BusinessCards } from "@/components/business/BusinessCards";
 import { InventionHero, type HeroCase } from "@/components/hero/InventionHero";
 import { getCases, getArticlesForSection } from "@/lib/content";
-import { businessAxes, caseHighlights, featuredCaseSlugs, nurtureAxis, pageMetadata, primaryCta, wishes } from "@/lib/messaging";
+import { caseHighlights, featuredCaseSlugs, pageMetadata, primaryCta, wishes } from "@/lib/messaging";
 import { broadcastProgramLabel, broadcastVerb, osasal } from "@/lib/osasal";
 
 export const metadata: Metadata = pageMetadata("home", "/");
@@ -64,28 +65,9 @@ export default async function HomePage() {
             <div className="space-y-6">
               <div className="space-y-2">
                 <p className="acoru-b-eyebrow">事業紹介</p>
-                <h2 className="acoru-b-after-title">困りごとも構想も、2つの発明で形にします</h2>
+                <h2 className="acoru-b-after-title">つくって、育てるまで</h2>
               </div>
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {businessAxes.map((axis) => (
-                  <Link key={axis.id} href={axis.href} className="group flex flex-col gap-3 rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm shadow-slate-100/70 transition hover:-translate-y-0.5 hover:border-[#534491]/40 sm:p-8">
-                    <p className="text-[11px] font-semibold tracking-[0.24em] text-[#534491]" lang="en">{axis.en}</p>
-                    <h3 className="acoru-b-after-title">{axis.title}</h3>
-                    <p className="flex-1 text-sm leading-7 text-slate-600 sm:text-base">{axis.lead}</p>
-                    <ul className="flex flex-wrap gap-2" aria-label={`${axis.title}に含まれるもの`}>
-                      {axis.items.map((item) => <li key={item} className="rounded-full bg-[#534491]/5 px-3 py-1 text-xs font-semibold text-[#534491]">{item}</li>)}
-                    </ul>
-                    <span className="text-sm font-semibold text-[#534491] group-hover:underline">詳しく見る <span aria-hidden="true">→</span></span>
-                  </Link>
-                ))}
-              </div>
-              <Link href={nurtureAxis.href} className="group flex flex-col gap-2 rounded-[24px] bg-[#534491] px-6 py-5 text-white transition hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-                <span className="space-y-1">
-                  <span className="block text-lg font-black">{nurtureAxis.title}</span>
-                  <span className="block text-sm leading-7 text-white/80">{nurtureAxis.lead}（{nurtureAxis.items.join("・")}）</span>
-                </span>
-                <span className="shrink-0 text-sm font-semibold group-hover:underline">詳しく見る <span aria-hidden="true">→</span></span>
-              </Link>
+              <BusinessCards />
             </div>
           </Container>
         </Section>

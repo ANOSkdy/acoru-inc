@@ -1,0 +1,83 @@
+/* ホームの事業紹介カード：#534491 と白、その淡い色だけで描く。既定値が完成形。 */
+.bz-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin: 0; padding: 0; list-style: none; }
+.bz-list > li { display: flex; }
+.bz-card {
+  display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 20px 24px 24px; border: 1px solid #E2E8F0; border-radius: 24px;
+  background: #FFFFFF; color: #0F172A; text-decoration: none; box-shadow: 0 1px 2px rgb(241 245 249 / .7);
+  transition: transform .2s, border-color .2s;
+}
+.bz-card:hover { transform: translateY(-2px); border-color: rgb(83 68 145 / .4); }
+.bz-card:focus-visible { outline: 2px solid #534491; outline-offset: 3px; }
+.bz-art { display: block; margin: -4px -8px 10px; border-radius: 16px; background: #F5F3FA; }
+.bz-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bz-en { color: #534491; font-size: 11px; font-weight: 600; letter-spacing: .24em; }
+.bz-title { font-size: clamp(20px, 1.9vw, 24px); font-weight: 900; line-height: 1.35; }
+.bz-short { flex: 1; color: #475569; font-size: 15px; line-height: 1.7; word-break: auto-phrase; }
+.bz-more { margin-top: 10px; color: #534491; font-size: 14px; font-weight: 600; }
+.bz-card:hover .bz-more { text-decoration: underline; }
+
+/* 絵の部品 */
+.bz-art svg * { vector-effect: non-scaling-stroke; }
+.bz-solid { fill: #FFFFFF; stroke: #534491; stroke-width: 2; }
+.bz-ink { fill: none; stroke: #534491; stroke-width: 2; stroke-linecap: round; }
+.bz-fill, .bz-bar, .bz-dot, .bz-user, .bz-leaf { fill: #534491; }
+.bz-dot-ink { fill: #B9AFDA; }
+.bz-soft { fill: #DCD8EE; }
+.bz-flow-line { fill: none; stroke: #B9AFDA; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+.bz-sketch { fill: none; stroke: #B9AFDA; stroke-width: 2; stroke-dasharray: .02 .015; }
+.bz-ring { fill: none; stroke: #B9AFDA; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bz-stem { fill: none; stroke: #534491; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; }
+.bz-node, .bz-bar, .bz-screen, .bz-user, .bz-leaf, .bz-cycle { transform-box: fill-box; }
+.bz-bar { transform-origin: 50% 100%; }
+.bz-user { transform-origin: 50% 100%; }
+.bz-leaf-l { transform-origin: 100% 100%; }
+.bz-leaf-r { transform-origin: 0 100%; }
+.bz-cycle { transform-origin: 50% 50%; }
+.bz-dot { opacity: 0; }
+
+/* 動き：JS が data-bz="ready" で開始状態に止め、画面に入ったら "play" で再生する */
+.bz-list[data-bz] .bz-node-1 { animation: bz-gather-1 .9s cubic-bezier(.3, 1.3, .5, 1) .1s both; }
+.bz-list[data-bz] .bz-node-2 { animation: bz-gather-2 .9s cubic-bezier(.3, 1.3, .5, 1) .2s both; }
+.bz-list[data-bz] .bz-node-3 { animation: bz-gather-3 .9s cubic-bezier(.3, 1.3, .5, 1) .3s both; }
+.bz-list[data-bz] .bz-flow-line { animation: bz-draw .7s ease-out 1s both; }
+.bz-list[data-bz] .bz-bar-1 { animation: bz-grow .5s ease-out 1.6s both; }
+.bz-list[data-bz] .bz-bar-2 { animation: bz-grow .5s ease-out 1.7s both; }
+.bz-list[data-bz] .bz-bar-3 { animation: bz-grow .5s ease-out 1.8s both; }
+.bz-list[data-bz] .bz-dot { animation: bz-travel 2.4s ease-in-out 2.2s infinite; }
+
+.bz-list[data-bz] .bz-sketch { animation: bz-sketch 1s ease-out .2s both; }
+.bz-list[data-bz] .bz-screen { animation: bz-appear .6s ease-out 1.1s both; }
+.bz-list[data-bz] .bz-user-1 { animation: bz-pop .5s cubic-bezier(.3, 1.6, .5, 1) 1.7s both, bz-bob 3s ease-in-out 2.4s infinite; }
+.bz-list[data-bz] .bz-user-2 { animation: bz-pop .5s cubic-bezier(.3, 1.6, .5, 1) 1.9s both, bz-bob 3s ease-in-out 2.9s infinite; }
+.bz-list[data-bz] .bz-user-3 { animation: bz-pop .5s cubic-bezier(.3, 1.6, .5, 1) 2.1s both, bz-bob 3s ease-in-out 3.4s infinite; }
+
+.bz-list[data-bz] .bz-stem { animation: bz-draw .8s ease-out .2s both; }
+.bz-list[data-bz] .bz-leaf-l { animation: bz-leaf .6s cubic-bezier(.3, 1.5, .5, 1) .9s both; }
+.bz-list[data-bz] .bz-leaf-r { animation: bz-leaf .6s cubic-bezier(.3, 1.5, .5, 1) 1.1s both; }
+.bz-list[data-bz] .bz-cycle { animation: bz-appear .6s ease-out 1.3s both, bz-turn 9s linear 1.3s infinite; }
+
+.bz-list[data-bz="ready"] * { animation-play-state: paused !important; }
+
+@keyframes bz-gather-1 { from { opacity: 0; transform: translate(-8px, -30px) rotate(-14deg); } to { opacity: 1; transform: none; } }
+@keyframes bz-gather-2 { from { opacity: 0; transform: translate(6px, 34px) rotate(12deg); } to { opacity: 1; transform: none; } }
+@keyframes bz-gather-3 { from { opacity: 0; transform: translate(10px, -26px) rotate(10deg); } to { opacity: 1; transform: none; } }
+@keyframes bz-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bz-grow { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes bz-travel { 0% { opacity: 0; transform: none; } 10% { opacity: 1; } 80% { opacity: 1; transform: translateX(140px); } 100% { opacity: 0; transform: translateX(140px); } }
+@keyframes bz-sketch { from { opacity: 0; stroke-dashoffset: .5; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes bz-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bz-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes bz-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes bz-leaf { from { transform: scale(0); } to { transform: none; } }
+@keyframes bz-turn { to { rotate: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-list *, .bz-card { animation: none !important; transition: none; }
+}
+@media (max-width: 767px) {
+  .bz-list { grid-template-columns: minmax(0, 1fr); }
+  .bz-card { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; row-gap: 2px; padding: 16px; align-items: center; }
+  .bz-art { grid-row: 1 / span 4; margin: 0; align-self: stretch; display: flex; align-items: center; }
+  .bz-short { font-size: 14px; }
+  .bz-more { margin-top: 4px; font-size: 13px; }
+}
