@@ -196,6 +196,16 @@ main:has(> .knowledge-shell) { display: grid; grid-template-columns: minmax(0, 1
   word-break: auto-phrase;
   transition: transform 160ms;
 }
+.knowledge-guide {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .5rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.knowledge-shell .knowledge-guide:focus-visible { outline-color: var(--on-primary); }
 .knowledge-cta-button:hover { transform: translateY(-2px); }
 .knowledge-shell .knowledge-cta-button:focus-visible { outline-color: var(--on-primary); }
 

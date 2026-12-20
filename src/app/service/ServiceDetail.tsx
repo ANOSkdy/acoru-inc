@@ -5,13 +5,14 @@ import { getServiceBySlug } from "./_data";
 import { Button } from "@/components/ui/Button";
 import { ogImage, pricingNote, primaryCta } from "@/lib/messaging";
 import { ORGANIZATION_ID } from "@/lib/structured-data";
-import { getNewsBySlug } from "@/lib/content";
+import { guideFor } from "@/lib/knowledge-guides";
+import { getArticlesForSection, getNewsBySlug } from "@/lib/content";
 import { AI_DATABASE_ARTICLE_SLUG, articlePath } from "@/lib/news-editorial";
 
 export function serviceMetadata(slug: string): Metadata {
   const service = getServiceBySlug(slug);
   if (!service) return {};
-  const title = `${service.name}（${service.price}・税抜）`;
+  const title = service.searchTitle ?? `${service.name}（${service.price}・税抜）`;
   return {
     title,
     description: service.shortDescription,
@@ -20,11 +21,9 @@ export function serviceMetadata(slug: string): Metadata {
   };
 }
 
-type Props = {
-  slug: string;
-};
+export type ServicePageProps = { searchParams: Promise<{ knowledge?: string | string[] }> };
 
-export async function ServiceDetail({ slug }: Props) {
+export async function ServiceDetail({ slug, searchParams }: { slug: string } & Partial<ServicePageProps>) {
   const service = getServiceBySlug(slug);
 
   if (!service) {
@@ -34,6 +33,13 @@ export async function ServiceDetail({ slug }: Props) {
     ? await getNewsBySlug(AI_DATABASE_ARTICLE_SLUG).catch(() => null)
     : null;
 
+  const sourceSlug = (await searchParams)?.knowledge;
+  const guides = searchParams ? (await getArticlesForSection("knowledge").catch(() => []))
+    .filter(item => guideFor(item.slug)?.service === slug) : [];
+  const source = guides.find(item => item.slug === sourceSlug);
+  const contactHref = source
+    ? `/contact?knowledge=${encodeURIComponent(source.slug)}`
+    : service.slug === "system-quality" ? "/contact?service=system-quality" : primaryCta.href;
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -96,7 +102,7 @@ export async function ServiceDetail({ slug }: Props) {
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-2xl bg-[#534491]/5 px-5 py-4">
           <span className="text-xs font-semibold tracking-[0.2em] text-[#534491]">{service.priceLabel}</span>
           <span className="text-xl font-semibold text-slate-900">{service.price}</span>
-          <span className="text-xs text-slate-500">（税抜）</span>
+          {service.price !== "個別見積もり" && <span className="text-xs text-slate-500">（税抜）</span>}
         </div>
 
         <details className="group rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-[14px] leading-7 text-slate-700 sm:hidden">
@@ -115,6 +121,13 @@ export async function ServiceDetail({ slug }: Props) {
           <p>{service.fitFor}</p>
           {service.definition && <p>{service.definition}</p>}
         </div>
+
+        {service.example && (
+          <section className="rounded-2xl border border-[#534491]/20 p-5">
+            <h2 className="font-semibold leading-7 text-[#534491]">{service.example.title}</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-700 md:text-base">{service.example.text}</p>
+          </section>
+        )}
 
         {service.targetData && (
           <div>
@@ -201,6 +214,18 @@ export async function ServiceDetail({ slug }: Props) {
             </div>
           </div>
         )}
+        {guides.length > 0 && (
+          <aside>
+            <h2 className="font-semibold leading-7 text-slate-900">Acoru Knowledgeで手順を読む</h2>
+            <ul className="mt-2 divide-y divide-slate-200">
+              {guides.slice(0, 4).map(article => (
+                <li key={article.slug}>
+                  <Link href={articlePath(article)} className="block py-3 text-sm font-medium leading-7 text-[#534491] underline underline-offset-4">{article.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
         {relatedArticle && (
           <aside className="rounded-2xl border border-[#534491]/20 bg-[#534491]/5 p-5">
             <h2 className="text-sm font-semibold text-[#534491]">導入前に読みたいコラム</h2>
@@ -210,10 +235,10 @@ export async function ServiceDetail({ slug }: Props) {
         )}
 
         <div className="flex flex-col gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs leading-6 text-slate-500">{pricingNote}</p>
+          <p className="text-xs leading-6 text-slate-500">{slug === "system-quality" ? "相談時は困っている業務と期待する結果をお知らせください。機密資料やログイン情報は不要です。" : pricingNote}</p>
           <div className="flex flex-wrap gap-3">
             {service.related && <Button href={service.related.href} variant="ghost">{service.related.label}</Button>}
-            <Button href={primaryCta.href}>{primaryCta.label}</Button>
+            <Button href={contactHref}>{slug === "system-quality" ? "品質診断について相談する" : primaryCta.label}</Button>
           </div>
         </div>
       </section>

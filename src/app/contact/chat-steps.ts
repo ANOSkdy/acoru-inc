@@ -6,6 +6,7 @@ export const inquiryTypes = [
   { value: "system-invention", label: "業務の困りごと（仕組みの発明）" },
   { value: "product-invention", label: "新しいサービス・事業の構想（事業の発明）" },
   { value: "data-foundation", label: "業務データ診断" },
+  { value: "system-quality", label: "業務システムの品質診断" },
   { value: "ai-nippo", label: "Osasal" },
   { value: "dx-design", label: "デジタル顧問" },
   { value: "other", label: "その他" },

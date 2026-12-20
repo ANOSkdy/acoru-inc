@@ -58,11 +58,11 @@ test("the contact chat asks one question at a time and has no form-shaped fields
   assert.ok(decoy && /name="website"/.test(decoy) && /tabindex="-1"/i.test(decoy) && /autocomplete="off"/i.test(decoy));
 });
 
-test("chat steps require a name, an e-mail and a message, and offer the six inquiry types", () => {
+test("chat steps require a name, an e-mail and a message, and offer the seven inquiry types", () => {
   const chat = load("src/app/contact/chat-steps.ts", {});
   const byId = Object.fromEntries(chat.steps.map((step) => [step.id, step]));
   assert.deepEqual([...chat.steps.map((step) => step.id)], ["category", "message", "companyName", "personName", "email", "referrerName"]);
-  assert.deepEqual([...chat.inquiryTypes.map((type) => type.label)], ["業務の困りごと（仕組みの発明）", "新しいサービス・事業の構想（事業の発明）", "業務データ診断", "Osasal", "デジタル顧問", "その他"]);
+  assert.deepEqual([...chat.inquiryTypes.map((type) => type.label)], ["業務の困りごと（仕組みの発明）", "新しいサービス・事業の構想（事業の発明）", "業務データ診断", "業務システムの品質診断", "Osasal", "デジタル顧問", "その他"]);
   assert.ok(byId.email.optional === false && byId.personName.optional === false && byId.message.optional === false);
   assert.ok(byId.category.optional && byId.companyName.optional && byId.referrerName.optional);
   assert.equal(chat.validateAnswer(byId.email, ""), "メールアドレスを入力してください。");

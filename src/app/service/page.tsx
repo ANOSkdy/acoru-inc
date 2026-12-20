@@ -89,7 +89,8 @@ export default function ServicePage() {
                 <span><strong>Osasal（AI日報）</strong> — スマホをかざすだけで、日報・勤怠が完成する。業務システムの基本プランです。</span>
                 <span>製品・料金を見る <span aria-hidden="true">↗</span></span>
               </Link>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <p className="text-sm leading-7 text-slate-700 sm:text-base">北海道で業務システム開発を検討中の方へ。札幌の事務所と離れた現場で、誰がいつ記録を直し、どの数字を請求に使うのか。開発前には業務データ診断でその流れを整理し、納品後には品質診断で実際の処理結果を確かめられます。</p>
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 {systemServices.map((service) => <ServiceCard key={service.slug} service={service} />)}
               </div>
             </section>
