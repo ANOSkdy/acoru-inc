@@ -40,12 +40,14 @@ function User({ children, onEdit, editLabel }: { children: React.ReactNode; onEd
   );
 }
 
-export function ContactChat({ osasalRequest = null, knowledgeSlug }: {
+export function ContactChat({ osasalRequest = null, knowledgeSlug, initialMessage }: {
   osasalRequest?: "consultation" | "materials" | null;
   knowledgeSlug?: string;
+  initialMessage?: string;
 }) {
   // Osasal から来た場合は種類を選んだ状態で、本文の下書きを入れて始める。
-  const [answers, setAnswers] = useState<Answers>(() => osasalRequest ? { ...emptyAnswers, category: "ai-nippo", message: osasalMessage[osasalRequest] } : emptyAnswers);
+  const [answers, setAnswers] = useState<Answers>(() => osasalRequest ? { ...emptyAnswers, category: "ai-nippo", message: osasalMessage[osasalRequest] }
+    : initialMessage ? { ...emptyAnswers, message: initialMessage + "\n" } : emptyAnswers);
   const [answered, setAnswered] = useState<ReadonlySet<StepId>>(() => new Set(osasalRequest ? ["category"] : []));
   const [current, setCurrent] = useState(osasalRequest ? 1 : 0);
   const [draft, setDraft] = useState(osasalRequest ? osasalMessage[osasalRequest] : "");

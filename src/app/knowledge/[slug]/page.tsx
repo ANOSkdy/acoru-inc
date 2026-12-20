@@ -6,7 +6,8 @@ import { Container } from "@/components/ui/Container";
 import { getArticleMetadata, getPageArticle } from "@/lib/article-page";
 import { getArticlesForSection } from "@/lib/content";
 import { knowledgeTopic, newsEditorial } from "@/lib/news-editorial";
-import { ConsultationLink } from "../ConsultationLink";
+import { guideFor, relatedKnowledge } from "@/lib/knowledge-guides";
+import { ConsultationLink, GuideLink } from "../ConsultationLink";
 import { ContentsEnhancer } from "../ContentsEnhancer";
 import { readingMinutes } from "../reading-time";
 import { StoryCard } from "../StoryCard";
@@ -28,11 +29,8 @@ export default async function KnowledgeArticlePage({ params }: Props) {
   const topic = knowledgeTopic(article.category);
   const editorial = newsEditorial(article.slug);
   const minutes = readingMinutes(article.body);
-  const others = (await getArticlesForSection("knowledge")).filter(({ slug }) => slug !== article.slug);
-  const related = [
-    ...others.filter(({ category }) => knowledgeTopic(category) === topic),
-    ...others.filter(({ category }) => knowledgeTopic(category) !== topic),
-  ].slice(0, 3);
+  const guide = guideFor(article.slug);
+  const related = relatedKnowledge(article, await getArticlesForSection("knowledge"));
 
   return (
     <div className="pb-20">
@@ -77,8 +75,9 @@ export default async function KnowledgeArticlePage({ params }: Props) {
 
         <aside className="knowledge-cta" aria-labelledby="knowledge-cta-title">
           <div>
-            <h2 id="knowledge-cta-title">まずは現状をお聞かせください</h2>
-            <p>紙やExcelのままでも構いません。記録と集計の流れを伺いながら、一緒に整理します。</p>
+            <h2 id="knowledge-cta-title">{guide?.title ?? "まずは現状をお聞かせください"}</h2>
+            <p>{guide?.lead ?? "紙やExcelのままでも構いません。記録と集計の流れを伺いながら、一緒に整理します。"}</p>
+            {guide && <GuideLink slug={article.slug} service={guide.service} name={guide.name} />}
           </div>
           <ConsultationLink slug={article.slug} />
         </aside>

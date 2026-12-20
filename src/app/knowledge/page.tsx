@@ -16,13 +16,14 @@ function KnowledgeMark({ className }: { className: string }) {
   );
 }
 
-const description = "北海道の中小企業に向けて、業務システムの外注・納品確認、AI開発、現場での運用について、Acoruの実務で使う判断基準を紹介します。";
+const title = "Acoru Knowledge｜北海道の中小企業のDX・業務システム開発";
+const description = "札幌のAcoruが、北海道の中小企業に向けて、業務システム開発の外注、AIの活用、納品後の品質確認と保守の手順を、日報や伝票の例で解説します。";
 
 export const metadata: Metadata = {
-  title: "Acoru Knowledge",
+  title,
   description,
   alternates: { canonical: "/knowledge" },
-  openGraph: { type: "website", title: "Acoru Knowledge", description, url: "/knowledge", images: [ogImage] },
+  openGraph: { type: "website", title, description, url: "/knowledge", images: [ogImage] },
 };
 
 export default async function KnowledgePage({ searchParams }: {
@@ -97,8 +98,9 @@ export default async function KnowledgePage({ searchParams }: {
 
         <aside className="knowledge-cta" aria-labelledby="knowledge-cta-title">
           <div>
-            <h2 id="knowledge-cta-title">まずは現状をお聞かせください</h2>
-            <p>紙やExcelのままでも構いません。記録と集計の流れを伺いながら、一緒に整理します。</p>
+            <h2 id="knowledge-cta-title">北海道の中小企業のDXを、身近な業務から</h2>
+            <p>日報や伝票の整理から、導入したシステムの確認まで。今お困りの場面からご相談いただけます。</p>
+            <Link className="knowledge-guide" href="/service/system-quality">業務システムの品質診断を見る</Link>
           </div>
           <Link className="knowledge-cta-button" href="/contact">業務システムについて相談する</Link>
         </aside>
