@@ -15,7 +15,9 @@ test("Osasal search entry, mobile reading and inquiry journeys work", { skip: !b
   page.on("pageerror", error => errors.push(error.message));
   if (screenshots) fs.mkdirSync(screenshots, { recursive: true });
   try {
-    const response = await page.goto(`${base}/osasal`, { waitUntil: "networkidle" });
+    // The embedded external video may keep network requests open.
+    const visit = async path => page.goto(base + path, { waitUntil: "domcontentloaded" });
+    const response = await visit("/osasal");
     assert.equal(response.status(), 200);
     assert.equal(await page.locator("h1").count(), 1);
     assert.match(await page.locator("h1").innerText(), /Osasal/);
@@ -69,31 +71,33 @@ test("Osasal search entry, mobile reading and inquiry journeys work", { skip: !b
     assert.ok(top >= broadcastBottom - 3, "The sticky notice does not cover anchored headings");
     assert.ok(await page.locator("[data-osasal-progress]").evaluate(element => getComputedStyle(element).transform !== "matrix(0, 0, 0, 1, 0, 0)"));
 
-    await page.goto(`${base}/osasal`, { waitUntil: "networkidle" });
+    await visit("/osasal");
     await page.locator(".osasal-hero .osasal-button").first().click();
     await page.waitForURL(/\/contact\?product=osasal&request=materials/);
-    await page.waitForFunction(() => document.querySelector('textarea[name="message"]').value.includes("資料を希望"));
-    assert.equal(await page.locator('select[name="category"]').inputValue(), "ai-nippo");
-    assert.ok((await page.locator('textarea[name="message"]').inputValue()).includes("Osasal"));
+    const message = page.locator("textarea#chat-answer");
+    const category = page.getByRole("log").getByText("Osasal", { exact: true });
+    assert.match(await message.inputValue(), /Osasal.*資料を希望/);
+    assert.ok(await category.isVisible());
 
-    await page.goto(`${base}/contact?product=osasal`, { waitUntil: "networkidle" });
-    await page.waitForFunction(() => document.querySelector('textarea[name="message"]').value.includes("相談したい"));
-    assert.equal(await page.locator('select[name="category"]').inputValue(), "ai-nippo");
+    await visit("/contact?product=osasal");
+    assert.match(await message.inputValue(), /Osasal.*相談したい/);
+    assert.ok(await category.isVisible());
     await page.locator('.acoru-b-header a[href="/contact"]').first().click();
     await page.waitForURL(`${base}/contact`);
-    assert.equal(await page.locator('select[name="category"]').inputValue(), "");
-    assert.equal(await page.locator('textarea[name="message"]').inputValue(), "");
+    await page.getByRole("button", { name: "スキップ", exact: true }).click();
+    assert.equal(await message.inputValue(), "");
+    assert.equal(await category.count(), 0);
 
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(`${base}/osasal`, { waitUntil: "networkidle" });
-    assert.equal(await page.locator("[data-osasal-page]").getAttribute("data-animated"), "false");
+    await visit("/osasal");
+    await page.waitForFunction(() => document.querySelector("[data-osasal-page]").dataset.animated === "false");
     assert.ok(await page.locator(".osasal-catch").isVisible());
     const animations = await page.locator("main").evaluate(element => element.getAnimations({ subtree: true }).filter(animation => animation.playState === "running").length);
     assert.equal(animations, 0);
 
     const plain = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     const plainPage = await plain.newPage();
-    await plainPage.goto(`${base}/osasal`, { waitUntil: "networkidle" });
+    await plainPage.goto(`${base}/osasal`, { waitUntil: "domcontentloaded" });
     assert.ok(await plainPage.locator(".osasal-catch").isVisible());
     await plainPage.locator(".osasal-faq-list summary").first().click();
     assert.ok(await plainPage.locator(".osasal-faq-list details").first().locator("p").isVisible());
