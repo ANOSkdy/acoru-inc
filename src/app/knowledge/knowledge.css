@@ -167,6 +167,24 @@ main:has(> .knowledge-shell) { display: grid; grid-template-columns: minmax(0, 1
   text-decoration: underline;
   text-underline-offset: .3em;
 }
+.knowledge-shell .knowledge-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .375rem 1rem;
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.knowledge-check strong { color: var(--primary); }
+.knowledge-check:hover strong { text-decoration: underline; text-underline-offset: .25em; }
+.knowledge-shell .knowledge-check:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
 .knowledge-cta {
   display: flex;
   flex-direction: column;

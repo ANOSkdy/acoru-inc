@@ -1,11 +1,9 @@
-import { Noto_Sans_JP } from "next/font/google";
+import { notoSansJp } from "@/lib/knowledge-font";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import "./brand.generated.css";
 import "./knowledge.css";
-
-const notoSansJp = Noto_Sans_JP({ weight: ["400", "700", "900"], subsets: ["latin"], display: "swap", variable: "--font-knowledge", preload: false });
 
 export default function KnowledgeLayout({ children }: { children: React.ReactNode }) {
   return (

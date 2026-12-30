@@ -273,13 +273,12 @@ export async function submitContact(input: {
   serviceInterest: string;
   privacyAccepted: boolean;
   privacyPolicyVersion: string;
+  attribution?: import("@/lib/quality-flow").Attribution;
 }): Promise<void> {
   await querySitePublic<{ inquiry_id: string }>(
-    `
-      SELECT site_public.submit_contact(
-        $1, $2, $3, $4, $5, $6, $7, $8
-      )::text AS inquiry_id
-    `,
+    input.attribution
+      ? "SELECT site_public.submit_guided_contact($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)::text AS inquiry_id"
+      : "SELECT site_public.submit_contact($1,$2,$3,$4,$5,$6,$7,$8)::text AS inquiry_id",
     [
       input.companyName,
       input.personName,
@@ -289,6 +288,7 @@ export async function submitContact(input: {
       input.serviceInterest,
       input.privacyAccepted,
       input.privacyPolicyVersion,
+      ...(input.attribution ? [input.attribution.origin, input.attribution.via] : []),
     ],
   );
 }

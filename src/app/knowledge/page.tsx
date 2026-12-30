@@ -7,6 +7,8 @@ import { knowledgeTopic } from "@/lib/news-editorial";
 import { ogImage } from "@/lib/messaging";
 import { acoruMarkPaths } from "@/components/brand/acoru-mark";
 import { StoryCard } from "./StoryCard";
+import { GuideLink, QualityPrompt, QualityContact } from "./ConsultationLink";
+import { QualityView } from "../quality-events";
 
 function KnowledgeMark({ className }: { className: string }) {
   return (
@@ -66,6 +68,8 @@ export default async function KnowledgePage({ searchParams }: {
         </Container>
       </header>
       <Container>
+        <QualityView origin="@list" step="read" />
+        <QualityPrompt origin="@list" />
         {topics.length > 0 && (
           <nav aria-label="テーマで絞り込み" className="knowledge-topics">
             <Link href="/knowledge" aria-current={!theme ? "page" : undefined}>すべて</Link>
@@ -98,11 +102,11 @@ export default async function KnowledgePage({ searchParams }: {
 
         <aside className="knowledge-cta" aria-labelledby="knowledge-cta-title">
           <div>
-            <h2 id="knowledge-cta-title">北海道の中小企業のDXを、身近な業務から</h2>
-            <p>日報や伝票の整理から、導入したシステムの確認まで。今お困りの場面からご相談いただけます。</p>
-            <Link className="knowledge-guide" href="/service/system-quality">業務システムの品質診断を見る</Link>
+            <h2 id="knowledge-cta-title">このまま本番に切り替えてよいか、迷っていませんか？</h2>
+            <p>日報の集計や請求額、閲覧権限など、実際の業務に沿って公開前に直したい点と優先順位を整理します。</p>
+            <GuideLink slug="@list" service="system-quality" name="品質診断" />
           </div>
-          <Link className="knowledge-cta-button" href="/contact">業務システムについて相談する</Link>
+          <QualityContact origin="@list" />
         </aside>
       </Container>
     </div>

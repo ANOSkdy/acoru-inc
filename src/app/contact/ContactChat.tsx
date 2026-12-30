@@ -1,6 +1,7 @@
 "use client";
 
-import { track } from "@vercel/analytics";
+import { QualityView, recordStep } from "../quality-events";
+import type { Attribution } from "@/lib/quality-flow";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { acoruMarkPaths } from "@/components/brand/acoru-mark";
@@ -40,17 +41,25 @@ function User({ children, onEdit, editLabel }: { children: React.ReactNode; onEd
   );
 }
 
-export function ContactChat({ osasalRequest = null, knowledgeSlug, initialMessage }: {
+export function ContactChat({ osasalRequest = null, attribution, initialMessage }: {
   osasalRequest?: "consultation" | "materials" | null;
-  knowledgeSlug?: string;
+  attribution?: Attribution;
   initialMessage?: string;
 }) {
-  // Osasal から来た場合は種類を選んだ状態で、本文の下書きを入れて始める。
+  const quality = !osasalRequest && attribution && attribution.via !== "related";
+  const started = useRef(false);
+  const start = () => {
+    if (quality && !started.current) {
+      started.current = true;
+      recordStep(attribution.origin, "form_start");
+    }
+  };
+  // 記事の下書きと流入経路は別々に持ち、種類を選び直せるようにする。
   const [answers, setAnswers] = useState<Answers>(() => osasalRequest ? { ...emptyAnswers, category: "ai-nippo", message: osasalMessage[osasalRequest] }
-    : initialMessage ? { ...emptyAnswers, message: initialMessage + "\n" } : emptyAnswers);
-  const [answered, setAnswered] = useState<ReadonlySet<StepId>>(() => new Set(osasalRequest ? ["category"] : []));
-  const [current, setCurrent] = useState(osasalRequest ? 1 : 0);
-  const [draft, setDraft] = useState(osasalRequest ? osasalMessage[osasalRequest] : "");
+    : { ...emptyAnswers, category: quality ? "system-quality" : "", message: initialMessage ? initialMessage + "\n" : "" });
+  const [answered, setAnswered] = useState<ReadonlySet<StepId>>(() => new Set(osasalRequest || quality ? ["category"] : []));
+  const [current, setCurrent] = useState(osasalRequest || quality ? 1 : 0);
+  const [draft, setDraft] = useState(osasalRequest || quality ? answers.message : "");
   const [error, setError] = useState<string | null>(null);
   const [privacyAgreed, setPrivacyAgreed] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
@@ -71,6 +80,7 @@ export function ContactChat({ osasalRequest = null, knowledgeSlug, initialMessag
 
   const answer = (value: string) => {
     if (!step) return;
+    if (step.id === "message") start();
     const message = validateAnswer(step, value);
     if (message) { setError(message); return; }
     interacted.current = true;
@@ -111,11 +121,10 @@ export function ContactChat({ osasalRequest = null, knowledgeSlug, initialMessag
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildPayload(answers, privacyAgreed, honeypot.current?.value ?? "")),
+        body: JSON.stringify({ ...buildPayload(answers, privacyAgreed, honeypot.current?.value ?? ""), attribution }),
       });
       if (!response.ok) throw new Error("送信に失敗しました。");
       setStatus("success");
-      if (knowledgeSlug) track("knowledge_contact_sent", { article: knowledgeSlug });
     } catch (err) {
       console.error(err);
       setStatus("error");
@@ -130,13 +139,14 @@ export function ContactChat({ osasalRequest = null, knowledgeSlug, initialMessag
 
   return (
     <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm shadow-slate-100/70">
+      {quality && <QualityView origin={attribution.origin} step="form_view" />}
       <div ref={logRef} role="log" aria-live="polite" aria-label="お問い合わせのやりとり" className="max-h-[min(70vh,640px)] space-y-4 overflow-y-auto px-4 py-6 sm:px-8">
         {osasalRequest && (
           <Bot>{osasalRequest === "materials" ? "Osasal（オササル）の資料をご希望ですね。いくつか質問にお答えください。" : "Osasal（オササル）についてのご相談を承ります。いくつか質問にお答えください。"}</Bot>
         )}
         {[...history, ...later].sort((a, b) => a.index - b.index).map(({ item, index }) => (
           <div key={item.id} className="space-y-3">
-            <Bot>{item.question}</Bot>
+            <Bot>{item.id === "category" && quality ? "ご相談の種類は変更できます。" : item.question}</Bot>
             <User onEdit={done ? undefined : () => edit(index)} editLabel={item.label}>{displayAnswer(item, answers[item.id])}</User>
           </div>
         ))}
@@ -170,7 +180,7 @@ export function ContactChat({ osasalRequest = null, knowledgeSlug, initialMessag
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
                 {step.kind === "textarea" ? (
                   <textarea id="chat-answer" name="answer" ref={fieldRef} rows={4} maxLength={step.maxLength} value={draft}
-                    onChange={(event) => setDraft(event.target.value)} className={`${inputClass} min-h-[120px]`} />
+                    onChange={(event) => { start(); setDraft(event.target.value); }} className={`${inputClass} min-h-[120px]`} />
                 ) : (
                   <input id="chat-answer" name="answer" ref={fieldRef} type={step.kind === "email" ? "email" : "text"} inputMode={step.kind === "email" ? "email" : undefined}
                     autoComplete={step.autoComplete ?? "off"} maxLength={step.maxLength} value={draft} onChange={(event) => setDraft(event.target.value)} className={inputClass} />

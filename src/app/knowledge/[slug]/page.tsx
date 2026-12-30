@@ -7,7 +7,8 @@ import { getArticleMetadata, getPageArticle } from "@/lib/article-page";
 import { getArticlesForSection } from "@/lib/content";
 import { knowledgeTopic, newsEditorial } from "@/lib/news-editorial";
 import { guideFor, relatedKnowledge } from "@/lib/knowledge-guides";
-import { ConsultationLink, GuideLink } from "../ConsultationLink";
+import { ConsultationLink, GuideLink, QualityPrompt, QualityContact } from "../ConsultationLink";
+import { QualityView } from "../../quality-events";
 import { ContentsEnhancer } from "../ContentsEnhancer";
 import { readingMinutes } from "../reading-time";
 import { StoryCard } from "../StoryCard";
@@ -35,6 +36,7 @@ export default async function KnowledgeArticlePage({ params }: Props) {
   return (
     <div className="pb-20">
       <div className="knowledge-progress" aria-hidden="true" />
+      <QualityView origin={article.slug} step="read" />
       <div className="knowledge-bar" data-motion-hero="">
         <Container>
           <Link href="/knowledge" className="knowledge-wordmark">
@@ -68,6 +70,7 @@ export default async function KnowledgeArticlePage({ params }: Props) {
             </div>
           )}
           {article.summary && <p className="knowledge-summary">{article.summary}</p>}
+          <QualityPrompt origin={article.slug} />
           <RichText source={article.body} className="knowledge-body" preserveHeadingLevels withContents />
           <ContentsEnhancer slug={article.slug} />
           {article.externalUrl && <a className="knowledge-text-link" href={article.externalUrl}>外部の参考資料を読む</a>}
@@ -79,7 +82,9 @@ export default async function KnowledgeArticlePage({ params }: Props) {
             <p>{guide?.lead ?? "紙やExcelのままでも構いません。記録と集計の流れを伺いながら、一緒に整理します。"}</p>
             {guide && <GuideLink slug={article.slug} service={guide.service} name={guide.name} />}
           </div>
-          <ConsultationLink slug={article.slug} />
+          {guide?.service === "system-quality"
+            ? <QualityContact origin={article.slug} />
+            : <ConsultationLink slug={article.slug} />}
         </aside>
 
         {related.length > 0 && (
