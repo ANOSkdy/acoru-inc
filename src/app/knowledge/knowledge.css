@@ -336,15 +336,17 @@ main:has(> .knowledge-shell) { display: grid; grid-template-columns: minmax(0, 1
   .knowledge-story-featured {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 0;
+    gap: var(--space-gap);
+    padding: var(--space-gap);
     overflow: hidden;
     border: 1px solid var(--border);
     background: var(--surface);
   }
   .knowledge-story-featured:hover { border-color: var(--primary); }
-  .knowledge-story-featured .knowledge-cover { aspect-ratio: auto; min-height: 22rem; border: 0; border-radius: 0; }
+  /* Keep the full 16:9 artwork visible even when a long headline makes the row taller. */
+  .knowledge-story-featured .knowledge-cover { align-self: center; width: 100%; border: 0; }
   .knowledge-story-featured .knowledge-cover-mark { width: 7rem; }
-  .knowledge-story-featured .knowledge-story-text { justify-content: center; padding: 2rem 2.5rem; }
+  .knowledge-story-featured .knowledge-story-text { justify-content: center; }
 }
 @media (min-width: 1024px) {
   .knowledge-colophon > div { flex-direction: row; align-items: center; gap: 2rem; }
