@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { submitContact } from "@/lib/content";
+import { attribution } from "@/lib/quality-flow";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -97,6 +98,7 @@ export async function POST(request: Request) {
       // DB関数の引数を増やさず、紹介者名は本文の先頭に残す。
       message: referrerName ? `【紹介者】${referrerName}\n\n${message}` : message,
       serviceInterest,
+      attribution: attribution(body.attribution, serviceInterest),
       privacyAccepted: true,
       privacyPolicyVersion: PRIVACY_POLICY_VERSION,
     });

@@ -12,7 +12,8 @@ function load(file, imports) {
   const exports = {};
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(__dirname, "..", file), "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
-  }).outputText, { exports, TextEncoder, console, require: name => imports[name] || require(name) });
+  }).outputText, { exports, TextEncoder, console, URL, URLSearchParams, Response, process: {env:{VERCEL_ENV:"production"}}, require: name => imports[name] ||
+    (name === "@/lib/quality-flow" ? load("src/lib/quality-flow.ts", {}) : require(name)) });
   return exports;
 }
 
@@ -39,7 +40,7 @@ test("company contact details never publish the CMS phone or legacy email", asyn
 
 function loadChat() {
   return load("src/app/contact/ContactChat.tsx", {
-    "@vercel/analytics": { track() {} },
+    "../quality-events": { QualityView: () => null, recordStep() {} },
     "@/components/brand/acoru-mark": load("src/components/brand/acoru-mark.ts", {}),
     "./chat-steps": load("src/app/contact/chat-steps.ts", {}),
   });
@@ -56,6 +57,54 @@ test("the contact chat asks one question at a time and has no form-shaped fields
   // The hidden decoy is out of sight, out of the tab order and hidden from assistive tech.
   const decoy = html.match(/<div aria-hidden="true"[^>]*-left-\[9999px\][\s\S]*?<\/div>/)?.[0];
   assert.ok(decoy && /name="website"/.test(decoy) && /tabindex="-1"/i.test(decoy) && /autocomplete="off"/i.test(decoy));
+});
+
+test("guided inquiries do not infer origin from message text or contact status", async () => {
+  const saved = [];
+  const { POST } = load("src/app/api/contact/route.ts", {
+    "next/server": { NextResponse: { json: (body, options) => Response.json(body, options) } },
+    "@/lib/content": { submitContact: async input => saved.push(input) },
+  });
+  const send = data => POST(new Request("https://acoru.jp/api/contact", {method:"POST", body:JSON.stringify({
+    personName:"Demo", email:"test@example.com", privacyAgreed:true, category:"system-quality", message:"完全に編集", ...data,
+  })}));
+  await send({attribution:{origin:"business-system-go-live-checklist",via:"service",stage:"won"}});
+  assert.equal(saved[0].attribution.origin,"business-system-go-live-checklist");
+  assert.equal(saved[0].message,"完全に編集");
+  assert.equal(saved[0].attribution.stage,undefined);
+  await send({attribution:{origin:"a@example.com",via:"service"}});
+  assert.equal(saved[1].attribution.origin,"@general");
+  await send({category:"ai-nippo"});
+  assert.equal(saved[2].attribution,undefined);
+  await send({website:"filled"});
+  assert.equal(saved.length,3);
+});
+
+test("quality links distinguish direct, list, article and service journeys", () => {
+  const flow = load("src/lib/quality-flow.ts", {});
+  assert.equal(flow.qualityHref("@list"),"/service/system-quality?from=knowledge");
+  assert.equal(flow.qualityHref("@direct","service"),"/contact?service=system-quality&via=service");
+  assert.equal(flow.qualityHref("story","service","numbers"),"/contact?knowledge=story&service=system-quality&via=service&issue=numbers");
+  assert.equal(flow.topicFor("business-system-access-permission-review").key,"access");
+  assert.equal(flow.topicFor("business-system-access-permission-review","estimate"),undefined);
+});
+
+test("quality counts accept only same-origin bounded events, never a client-side conversion", async () => {
+  const hits = [];
+  const {POST} = load("src/app/api/quality-step/route.ts", {
+    "@/lib/database":{querySitePublic:async (_sql,args)=>{hits.push([...args]);return [{recorded:args[0]!=="unknown"}];}},
+  });
+  const attempt = async (body, headers={}) => (await POST(new Request("https://acoru.jp/api/quality-step",{
+    method:"POST",body:JSON.stringify(body),headers:{origin:"https://acoru.jp","sec-fetch-site":"same-origin","content-type":"application/json","content-length":"65",...headers},
+  }))).status;
+  const valid = {origin:"some-slug",step:"read"};
+  assert.equal(await attempt(valid),204);
+  assert.equal(await attempt({...valid,origin:"unknown"}),422);
+  assert.equal(await attempt({...valid,step:"won"}),400);
+  assert.equal(await attempt({...valid,email:"test@example.com"}),400);
+  assert.equal(await attempt(valid,{origin:"https://example.com"}),403);
+  assert.equal(await attempt(valid,{dnt:"1"}),204);
+  assert.deepEqual(hits,[["some-slug","read"],["unknown","read"]]);
 });
 
 test("chat steps require a name, an e-mail and a message, and offer the seven inquiry types", () => {

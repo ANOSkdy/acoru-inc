@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getServiceBySlug } from "./_data";
 import { Button } from "@/components/ui/Button";
+import { QualityChoices, ServiceContact } from "./QualityChoices";
 import { ogImage, pricingNote, primaryCta } from "@/lib/messaging";
 import { ORGANIZATION_ID } from "@/lib/structured-data";
 import { guideFor } from "@/lib/knowledge-guides";
@@ -21,7 +22,7 @@ export function serviceMetadata(slug: string): Metadata {
   };
 }
 
-export type ServicePageProps = { searchParams: Promise<{ knowledge?: string | string[] }> };
+export type ServicePageProps = { searchParams: Promise<{ knowledge?: string | string[]; from?: string | string[] }> };
 
 export async function ServiceDetail({ slug, searchParams }: { slug: string } & Partial<ServicePageProps>) {
   const service = getServiceBySlug(slug);
@@ -33,13 +34,14 @@ export async function ServiceDetail({ slug, searchParams }: { slug: string } & P
     ? await getNewsBySlug(AI_DATABASE_ARTICLE_SLUG).catch(() => null)
     : null;
 
-  const sourceSlug = (await searchParams)?.knowledge;
-  const guides = searchParams ? (await getArticlesForSection("knowledge").catch(() => []))
-    .filter(item => guideFor(item.slug)?.service === slug) : [];
-  const source = guides.find(item => item.slug === sourceSlug);
+  const params = await searchParams;
+  const published = searchParams ? await getArticlesForSection("knowledge").catch(() => []) : [];
+  const guides = published.filter(item => guideFor(item.slug)?.service === slug);
+  const source = (slug === "system-quality" ? published : guides).find(item => item.slug === params?.knowledge);
+  const origin = source?.slug ?? (params?.from === "knowledge" ? "@list" : "@direct");
   const contactHref = source
     ? `/contact?knowledge=${encodeURIComponent(source.slug)}`
-    : service.slug === "system-quality" ? "/contact?service=system-quality" : primaryCta.href;
+    : primaryCta.href;
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -104,6 +106,8 @@ export async function ServiceDetail({ slug, searchParams }: { slug: string } & P
           <span className="text-xl font-semibold text-slate-900">{service.price}</span>
           {service.price !== "個別見積もり" && <span className="text-xs text-slate-500">（税抜）</span>}
         </div>
+
+        {slug === "system-quality" && <QualityChoices origin={origin} />}
 
         <details className="group rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-[14px] leading-7 text-slate-700 sm:hidden">
           <summary className="cursor-pointer list-none font-semibold text-slate-900">
@@ -238,7 +242,7 @@ export async function ServiceDetail({ slug, searchParams }: { slug: string } & P
           <p className="text-xs leading-6 text-slate-500">{slug === "system-quality" ? "相談時は困っている業務と期待する結果をお知らせください。機密資料やログイン情報は不要です。" : pricingNote}</p>
           <div className="flex flex-wrap gap-3">
             {service.related && <Button href={service.related.href} variant="ghost">{service.related.label}</Button>}
-            <Button href={contactHref}>{slug === "system-quality" ? "品質診断について相談する" : primaryCta.label}</Button>
+            {slug === "system-quality" ? <ServiceContact origin={origin} /> : <Button href={contactHref}>{primaryCta.label}</Button>}
           </div>
         </div>
       </section>

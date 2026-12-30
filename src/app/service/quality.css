@@ -1,0 +1,50 @@
+.quality-choices {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.quality-choices h2 {
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.quality-choices p { margin-top: .5rem; }
+.quality-choices > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .75rem;
+  margin-block: 1rem;
+}
+.quality-choice, .quality-button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  justify-content: space-between;
+  padding: .875rem 1rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.quality-button, .quality-choice:hover, .quality-choice:focus-visible {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.quality-cost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  color: var(--primary);
+  font-weight: 700;
+}
+.quality-button:focus-visible, .quality-choice:focus-visible, .quality-cost:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
